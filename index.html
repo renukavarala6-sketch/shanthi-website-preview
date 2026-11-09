@@ -7101,7 +7101,13 @@ document.addEventListener("keydown", function(event) {
 
   let index = 2;
   let changeRight = true;
-
+function assetPath(path) {
+  try {
+    return encodeURI(decodeURIComponent(path));
+  } catch (error) {
+    return encodeURI(path);
+  }
+}
   function changeOneImage() {
     const product = products[index % products.length];
 
