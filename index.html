@@ -6844,9 +6844,9 @@ document.addEventListener("keydown", function(event) {
       <p>Fill in the details below to enquire about our products.</p>
     </div>
 
-    <form id="enquiryForm"
-      action="https://formsubmit.co/YOUR_EMAIL@example.com"
-      method="POST">
+    <!-- FIREBASE ENQUIRY FORM START -->
+<form id="enquiryForm">
+<!-- FIREBASE ENQUIRY FORM END -->
 
       <input type="hidden" name="_subject" value="New Product Enquiry">
 
@@ -7310,7 +7310,67 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+<!-- FIREBASE ENQUIRY SAVE START -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyADHkR1H2zyHkUp5SBDWbpMKJpCtsZFNneo",
+  authDomain: "shanthi-engineering-works.firebaseapp.com",
+  projectId: "shanthi-engineering-works",
+  storageBucket: "shanthi-engineering-works.firebasestorage.app",
+  messagingSenderId: "619909039011",
+  appId: "1:619909039011:web:a561d677705bedefb4d016",
+  measurementId: "G-GDQ266ET18"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const enquiryForm = document.getElementById("enquiryForm");
+
+if (enquiryForm) {
+  enquiryForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const submitButton = enquiryForm.querySelector(
+      'button[type="submit"], input[type="submit"]'
+    );
+
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      await addDoc(collection(db, "enquiries"), {
+        name: document.getElementById("enquiryName")?.value.trim() || "",
+        company: document.getElementById("enquiryCompany")?.value.trim() || "",
+        phone: document.getElementById("enquiryPhone")?.value.trim() || "",
+        email: document.getElementById("enquiryEmail")?.value.trim() || "",
+        product: document.getElementById("enquiryProduct")?.value.trim() || "",
+        message: document.getElementById("enquiryMessage")?.value.trim() || "",
+        status: "New",
+        createdAt: serverTimestamp()
+      });
+
+      alert("Enquiry submitted successfully!");
+      enquiryForm.reset();
+
+    } catch (error) {
+      console.error("Enquiry save error:", error);
+      alert("Enquiry could not be submitted. Please try again.");
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
+  });
+}
+</script>
+<!-- FIREBASE ENQUIRY SAVE END -->
 
   
 </body>
