@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -155,6 +154,50 @@ textarea {
   margin-top: 20px;
 }
 
+/* ENQUIRIES PAGE STYLES START */
+.admin-nav {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.admin-nav button {
+  flex: 1;
+  margin: 0;
+}
+
+.admin-nav button.active {
+  background: #176b45;
+}
+
+#enquiriesPage {
+  display: none;
+  margin-top: 20px;
+}
+
+.enquiry-item {
+  border: 1px solid #ccd8e8;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.enquiry-item p {
+  line-height: 1.5;
+  white-space: pre-wrap;
+  margin: 7px 0;
+}
+
+.enquiry-item select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccd8e8;
+  border-radius: 5px;
+  margin-top: 6px;
+}
+/* ENQUIRIES PAGE STYLES END */
+
 #cancelEditBtn {
   display: none;
 }
@@ -183,91 +226,116 @@ label {
 
   <div id="dashboard">
 
-    <h2 id="formHeading">Add New Product</h2>
+    <!-- ADMIN PAGE NAVIGATION START -->
+    <div class="admin-nav">
+      <button type="button" id="productsTab" class="active">Products</button>
+      <button type="button" id="enquiriesTab">Website Enquiries</button>
+    </div>
+    <!-- ADMIN PAGE NAVIGATION END -->
 
-    <form id="productForm">
+    <div id="productsPage">
 
-      <label>Product Name</label>
-      <input
-        id="name"
-        type="text"
-        placeholder="Enter Product Name"
-        required
-      >
+      <h2 id="formHeading">Add New Product</h2>
 
-      <label>Main Product Image</label>
-      <input
-        id="image"
-        type="url"
-        placeholder="Paste Main Image URL"
-        required
-      >
+      <form id="productForm">
 
-      <label>Extra Product Images</label>
-      <textarea
-        id="extraImages"
-        placeholder="Paste extra image URLs here. One URL per line."
-      ></textarea>
+        <label>Product Name</label>
+        <input
+          id="name"
+          type="text"
+          placeholder="Enter Product Name"
+          required
+        >
 
-      <p class="hint">
-        Main image and extra images preview will appear below.
-      </p>
+        <label>Main Product Image</label>
+        <input
+          id="image"
+          type="url"
+          placeholder="Paste Main Image URL"
+          required
+        >
 
-      <div class="gallery">
+        <label>Extra Product Images</label>
+        <textarea
+          id="extraImages"
+          placeholder="Paste extra image URLs here. One URL per line."
+        ></textarea>
 
-        <img id="preview" alt="Product image preview">
+        <p class="hint">
+          Main image and extra images preview will appear below.
+        </p>
 
-        <div class="gallery-controls">
-          <button type="button" id="prevBtn">❮</button>
-          <span id="imageCounter">0 / 0</span>
-          <button type="button" id="nextBtn">❯</button>
+        <div class="gallery">
+          <img id="preview" alt="Product image preview">
+
+          <div class="gallery-controls">
+            <button type="button" id="prevBtn">❮</button>
+            <span id="imageCounter">0 / 0</span>
+            <button type="button" id="nextBtn">❯</button>
+          </div>
         </div>
+
+        <label>Model Number</label>
+        <input
+          id="model"
+          type="text"
+          placeholder="Enter Model Number"
+        >
+
+        <label>Product Description</label>
+        <textarea
+          id="description"
+          placeholder="Enter Product Description"
+          required
+        ></textarea>
+
+        <label>Product Specifications</label>
+        <textarea
+          id="specifications"
+          placeholder="Enter Product Specifications. One specification per line."
+        ></textarea>
+
+        <button id="addBtn" type="submit">Add Product</button>
+
+        <button
+          id="cancelEditBtn"
+          class="cancel-btn"
+          type="button"
+        >
+          Cancel Edit
+        </button>
+
+      </form>
+
+      <div id="productList">
+
+        <h2>Manage Products</h2>
+
+        <button id="refreshBtn" type="button">
+          Refresh Products
+        </button>
+
+        <div id="productsContainer"></div>
 
       </div>
 
-      <label>Model Number</label>
-      <input
-        id="model"
-        type="text"
-        placeholder="Enter Model Number"
-      >
+    </div>
 
-      <label>Product Description</label>
-      <textarea
-        id="description"
-        placeholder="Enter Product Description"
-        required
-      ></textarea>
+    <!-- WEBSITE ENQUIRIES PAGE START -->
+    <div id="enquiriesPage">
 
-      <label>Product Specifications</label>
-      <textarea
-        id="specifications"
-        placeholder="Enter Product Specifications. One specification per line."
-      ></textarea>
+      <h2>Website Enquiries</h2>
 
-      <button id="addBtn" type="submit">Add Product</button>
-
-      <button
-        id="cancelEditBtn"
-        class="cancel-btn"
-        type="button"
-      >
-        Cancel Edit
+      <button id="refreshEnquiriesBtn" type="button">
+        Refresh Enquiries
       </button>
 
-    </form>
-
-    <div id="productList">
-
-      <h2>Manage Products</h2>
-
-      <button id="refreshBtn" type="button">
-        Refresh Products
-      </button>
-
-      <div id="productsContainer"></div>
+      <div id="enquiriesContainer" aria-live="polite">
+        Click Refresh Enquiries to load submissions.
+      </div>
 
     </div>
+    <!-- WEBSITE ENQUIRIES PAGE END -->
 
     <button id="logoutBtn" type="button">Logout</button>
 
@@ -276,6 +344,11 @@ label {
 </div>
 
 <script type="module">
+
+// SUPABASE IMPORT START
+import { createClient }
+  from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+// SUPABASE IMPORT END
 
 // Import Firebase App
 import { initializeApp }
@@ -301,10 +374,9 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-
 // Firebase connection settings
 const firebaseConfig = {
-apiKey: "AIzaSyADHkR1H2zyHUp5SBDWbpMKJpCtsZFNneo",
+  apiKey: "AIzaSyADHkR1H2zyHkUp5SBDWbpMKJpCtsZFNneo",
   authDomain: "shanthi-engineering-works.firebaseapp.com",
   projectId: "shanthi-engineering-works",
   storageBucket: "shanthi-engineering-works.firebasestorage.app",
@@ -313,16 +385,25 @@ apiKey: "AIzaSyADHkR1H2zyHUp5SBDWbpMKJpCtsZFNneo",
   measurementId: "G-GDQ266ET18"
 };
 
-
 // Start Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+// SUPABASE CONNECTION START
+const supabaseUrl = "https://rmcmyrxeeqmifuqilyli.supabase.co";
+
+const supabasePublishableKey =
+  "sb_publishable_dpWNw7vljcsLJLVFTlOdcg_PgfP4_uw";
+
+const supabase = createClient(
+  supabaseUrl,
+  supabasePublishableKey
+);
+// SUPABASE CONNECTION END
 
 // Admin email
 const adminEmail = "renukavarala6@gmail.com";
-
 
 // Get HTML elements
 const message = document.getElementById("message");
@@ -347,12 +428,157 @@ const productsContainer = document.getElementById("productsContainer");
 const formHeading = document.getElementById("formHeading");
 const cancelEditBtn = document.getElementById("cancelEditBtn");
 
+// WEBSITE ENQUIRIES ELEMENTS START
+const productsPage = document.getElementById("productsPage");
+const enquiriesPage = document.getElementById("enquiriesPage");
+const productsTab = document.getElementById("productsTab");
+const enquiriesTab = document.getElementById("enquiriesTab");
+const enquiriesContainer = document.getElementById("enquiriesContainer");
+
+productsTab.onclick = () => {
+
+  productsPage.style.display = "block";
+  enquiriesPage.style.display = "none";
+
+  productsTab.classList.add("active");
+  enquiriesTab.classList.remove("active");
+
+};
+
+enquiriesTab.onclick = async () => {
+
+  productsPage.style.display = "none";
+  enquiriesPage.style.display = "block";
+
+  enquiriesTab.classList.add("active");
+  productsTab.classList.remove("active");
+
+  await loadEnquiries();
+
+};
+
+async function loadEnquiries() {
+
+  if (!isAdminUser()) {
+    enquiriesContainer.textContent = "Please login as admin first.";
+    return;
+  }
+
+  enquiriesContainer.textContent = "Loading enquiries...";
+
+  try {
+
+    const { data, error } = await supabase
+      .from("enquiries")
+      .select("id, name, phone, email, product, quantity, city, message, status, created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    enquiriesContainer.replaceChildren();
+
+    if (!data || data.length === 0) {
+      enquiriesContainer.textContent = "No website enquiries found.";
+      return;
+    }
+
+    data.forEach((enquiry) => {
+
+      const item = document.createElement("div");
+      item.className = "enquiry-item";
+
+      const heading = document.createElement("h3");
+      heading.textContent = enquiry.name || "Unnamed customer";
+
+      const details = document.createElement("p");
+
+      const dateText = enquiry.created_at
+        ? new Date(enquiry.created_at).toLocaleString()
+        : "Not available";
+
+      details.textContent =
+        `Phone: ${enquiry.phone || "-"}\n` +
+        `Email: ${enquiry.email || "-"}\n` +
+        `Product: ${enquiry.product || "-"}\n` +
+        `Quantity: ${enquiry.quantity || "-"}\n` +
+        `City: ${enquiry.city || "-"}\n` +
+        `Date: ${dateText}\n` +
+        `Message: ${enquiry.message || "-"}`;
+
+      const statusLabel = document.createElement("label");
+      statusLabel.textContent = "Enquiry Status";
+
+      const statusSelect = document.createElement("select");
+
+      ["New", "Contacted", "In Progress", "Completed"].forEach((status) => {
+
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+
+        statusSelect.appendChild(option);
+
+      });
+
+      statusSelect.value = enquiry.status || "New";
+
+      statusSelect.onchange = async () => {
+
+        statusSelect.disabled = true;
+
+        const { error: updateError } = await supabase
+          .from("enquiries")
+          .update({ status: statusSelect.value })
+          .eq("id", enquiry.id);
+
+        statusSelect.disabled = false;
+
+        if (updateError) {
+
+          message.textContent =
+            "Status update failed: " + updateError.message;
+
+          statusSelect.value = enquiry.status || "New";
+
+        } else {
+
+          enquiry.status = statusSelect.value;
+          message.textContent = "Enquiry status updated.";
+
+        }
+
+      };
+
+      item.append(
+        heading,
+        details,
+        statusLabel,
+        statusSelect
+      );
+
+      enquiriesContainer.appendChild(item);
+
+    });
+
+  } catch (error) {
+
+    console.error("Supabase Enquiries Error:", error);
+
+    enquiriesContainer.textContent =
+      "Unable to load enquiries: " +
+      (error.message || "Check Supabase login and RLS policies.");
+
+  }
+
+}
+
+document.getElementById("refreshEnquiriesBtn").onclick = loadEnquiries;
+// WEBSITE ENQUIRIES ELEMENTS END
 
 // Gallery variables
 let galleryImages = [];
 let currentImageIndex = 0;
 let editingProductId = null;
-
 
 // Check whether current user is admin
 function isAdminUser() {
@@ -363,7 +589,6 @@ function isAdminUser() {
     user.email?.toLowerCase() === adminEmail.toLowerCase();
 
 }
-
 
 // Show or hide Admin Dashboard
 function showAdmin(user) {
@@ -381,7 +606,6 @@ function showAdmin(user) {
     isAdmin ? "none" : "block";
 
 }
-
 
 // Update gallery preview
 function updateGallery() {
@@ -409,7 +633,6 @@ function updateGallery() {
 
 }
 
-
 // Display one image at a time
 function showGalleryImage() {
 
@@ -431,7 +654,6 @@ function showGalleryImage() {
 
 }
 
-
 // Previous image
 prevBtn.onclick = () => {
 
@@ -446,7 +668,6 @@ prevBtn.onclick = () => {
   showGalleryImage();
 
 };
-
 
 // Next image
 nextBtn.onclick = () => {
@@ -463,11 +684,9 @@ nextBtn.onclick = () => {
 
 };
 
-
 // Update preview when image URLs change
 imageInput.addEventListener("input", updateGallery);
 extraImagesInput.addEventListener("input", updateGallery);
-
 
 // Handle image loading errors
 preview.onerror = () => {
@@ -478,7 +697,6 @@ preview.onerror = () => {
     "Image URL open avvatledu. Correct image URL use cheyyi.";
 
 };
-
 
 // Reset product form
 function resetProductForm() {
@@ -498,7 +716,6 @@ function resetProductForm() {
   showGalleryImage();
 
 }
-
 
 // Load all products from Firestore
 async function loadProducts() {
@@ -604,7 +821,6 @@ async function loadProducts() {
 
 }
 
-
 // Load selected product into the form
 function editProduct(productId, product) {
 
@@ -649,7 +865,6 @@ function editProduct(productId, product) {
 
 }
 
-
 // Delete selected product
 async function deleteProduct(productId, productName) {
 
@@ -692,7 +907,6 @@ async function deleteProduct(productId, productName) {
 
 }
 
-
 // Check login status
 onAuthStateChanged(auth, async (user) => {
 
@@ -704,6 +918,22 @@ onAuthStateChanged(auth, async (user) => {
 
     await loadProducts();
 
+    const { data: supabaseSessionData } =
+      await supabase.auth.getSession();
+
+    if (supabaseSessionData.session) {
+
+      if (enquiriesPage.style.display === "block") {
+        await loadEnquiries();
+      }
+
+    } else {
+
+      message.textContent =
+        "Firebase admin is logged in. Please logout and login again to connect the Supabase enquiries session.";
+
+    }
+
   } else {
 
     productsContainer.replaceChildren();
@@ -711,7 +941,6 @@ onAuthStateChanged(auth, async (user) => {
   }
 
 });
-
 
 // Admin login
 loginBtn.onclick = async () => {
@@ -747,12 +976,32 @@ loginBtn.onclick = async () => {
 
     showAdmin(result.user);
 
+    // SUPABASE ADMIN LOGIN START
+    const { error: supabaseLoginError } =
+      await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (supabaseLoginError) {
+
+      await signOut(auth);
+
+      throw new Error(
+        "Supabase admin login failed. Confirm the same email/password user exists in Supabase Authentication. " +
+        supabaseLoginError.message
+      );
+
+    }
+    // SUPABASE ADMIN LOGIN END
+
     message.textContent = "Login successful.";
 
     await loadProducts();
-} catch (error) {
 
-    console.error("Firebase Login Error:", error);
+  } catch (error) {
+
+    console.error("Admin Login Error:", error);
 
     message.textContent =
       "Login Error: " + error.code + " - " + error.message;
@@ -764,7 +1013,6 @@ loginBtn.onclick = async () => {
   }
 
 };
-
 
 // Add or update product
 productForm.onsubmit = async (event) => {
@@ -794,7 +1042,6 @@ productForm.onsubmit = async (event) => {
     .map(url => url.trim())
     .filter(url => url !== "");
 
-
   // Check required product details
   if (!name || !description || !imageURL.startsWith("https://")) {
 
@@ -804,7 +1051,6 @@ productForm.onsubmit = async (event) => {
     return;
 
   }
-
 
   // Check extra image URLs
   if (extraImages.some(url => !url.startsWith("https://"))) {
@@ -816,19 +1062,16 @@ productForm.onsubmit = async (event) => {
 
   }
 
-
   // Remove duplicate images and main image from extras
   const uniqueExtraImages = [
     ...new Set(extraImages.filter(url => url !== imageURL))
   ];
-
 
   addBtn.disabled = true;
 
   message.textContent = editingProductId
     ? "Updating product..."
     : "Saving product...";
-
 
   try {
 
@@ -847,7 +1090,6 @@ productForm.onsubmit = async (event) => {
       specifications: specifications
 
     };
-
 
     if (editingProductId) {
 
@@ -878,17 +1120,16 @@ productForm.onsubmit = async (event) => {
 
     }
 
-
     resetProductForm();
 
     await loadProducts();
 
   } catch (error) {
 
-    console.error("Firebase Login Error:", error);
+    console.error("Product Save Error:", error);
 
     message.textContent =
-      "Login Error: " + error.code + " - " + error.message;
+      "Product save failed: " + error.message;
 
   } finally {
 
@@ -897,7 +1138,6 @@ productForm.onsubmit = async (event) => {
   }
 
 };
-
 
 // Cancel edit
 cancelEditBtn.onclick = () => {
@@ -908,10 +1148,8 @@ cancelEditBtn.onclick = () => {
 
 };
 
-
 // Refresh product list
 document.getElementById("refreshBtn").onclick = loadProducts;
-
 
 // Admin logout
 document.getElementById("logoutBtn").onclick = async () => {
@@ -919,6 +1157,7 @@ document.getElementById("logoutBtn").onclick = async () => {
   try {
 
     await signOut(auth);
+    await supabase.auth.signOut();
 
     resetProductForm();
 
@@ -931,6 +1170,7 @@ document.getElementById("logoutBtn").onclick = async () => {
     document.getElementById("password").style.display = "block";
 
     productsContainer.replaceChildren();
+    enquiriesContainer.replaceChildren();
 
     message.textContent = "Logged out.";
 
