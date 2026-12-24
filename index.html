@@ -5773,6 +5773,84 @@ header nav {
   display: none !important;
 }
 
+
+
+
+
+
+
+
+
+/* PHONE AND EMAIL FIELD DESIGN START */
+
+.phone-input-wrap,
+.email-input-wrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.phone-prefix,
+.email-suffix {
+  padding: 12px;
+  background: #f0f3f7;
+  color: #24384b;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.phone-input-wrap input,
+.email-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+}
+
+.phone-input-wrap:focus-within,
+.email-input-wrap:focus-within {
+  border-color: #2563eb;
+}
+
+.phone-input-wrap input:invalid:not(:placeholder-shown) {
+  border-color: #dc2626;
+}
+
+.phone-input-wrap:has(input:invalid:not(:placeholder-shown)) {
+  border-color: #dc2626;
+}
+
+.field-error {
+  display: none;
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.phone-input-wrap:has(input:invalid:not(:placeholder-shown))
+~ .field-error {
+  display: block;
+}
+
+/* PHONE AND EMAIL FIELD DESIGN END */
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
   
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -6749,20 +6827,55 @@ document.addEventListener("keydown", function(event) {
             placeholder="Enter company name"
             autocomplete="organization">
         </div>
+        
+<!-- PHONE NUMBER FIELD START -->
+<div class="enquiry-field">
+  <label for="enquiryPhone">Phone Number *</label>
 
-        <div class="enquiry-field">
-          <label for="enquiryPhone">Phone Number *</label>
-          <input id="enquiryPhone" type="tel" name="Phone"
-            placeholder="Enter phone number"
-            autocomplete="tel" required>
-        </div>
+  <div class="phone-input-wrap">
+    <span class="phone-prefix">+91</span>
+    <input
+      id="enquiryPhone"
+      type="tel"
+      name="Phone"
+      placeholder="Enter 10 digit number"
+      inputmode="numeric"
+      maxlength="10"
+      pattern="[0-9]{10}"
+      autocomplete="tel-national"
+      required
+    >
+  </div>
 
-        <div class="enquiry-field">
-          <label for="enquiryEmail">Email Address *</label>
-          <input id="enquiryEmail" type="email" name="Email"
-            placeholder="Enter email address"
-            autocomplete="email" required>
-        </div>
+  <small id="phoneError" class="field-error">
+    Please enter exactly 10 digits.
+  </small>
+</div>
+<!-- PHONE NUMBER FIELD END -->
+
+
+<!-- EMAIL FIELD START -->
+<div class="enquiry-field">
+  <label for="enquiryEmail">Email Address *</label>
+
+  <div class="email-input-wrap">
+    <input
+      id="enquiryEmail"
+      type="text"
+      name="Email"
+      placeholder="Enter email username"
+      pattern="[A-Za-z0-9._%+-]+"
+      title="Enter your Gmail username"
+      autocomplete="off"
+      required
+    >
+    <span class="email-suffix">@gmail.com</span>
+  </div>
+</div>
+<!-- EMAIL FIELD END -->
+
+
+      
 
         <div class="enquiry-field enquiry-full">
           <label for="enquiryProduct">Select Product *</label>
@@ -7199,6 +7312,42 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const phone = document.getElementById("enquiryPhone");
+  const email = document.getElementById("enquiryEmail");
+  const form = document.getElementById("enquiryForm");
+
+  if (!phone || !email || !form) return;
+
+  // Allow only 10 digits
+  phone.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0, 10);
+  });
+
+  // Add Gmail domain automatically on form submission
+  form.addEventListener("submit", function () {
+    const username = email.value.trim();
+
+    if (username && !username.includes("@")) {
+      email.value = username + "@gmail.com";
+    }
+  }, true);
+});
+</script>
+
+
+
+
+
+
+
+
+  
+
 <!-- SUPABASE + EMAILJS ENQUIRY START -->
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -7224,7 +7373,7 @@ if (enquiryForm) {
     const enquiry = {
       name: document.getElementById("enquiryName").value.trim(),
       company: document.getElementById("enquiryCompany").value.trim(),
-      phone: document.getElementById("enquiryPhone").value.trim(),
+      phone: "+91" + document.getElementById("enquiryPhone").value.trim(),
       email: document.getElementById("enquiryEmail").value.trim(),
       product: document.getElementById("enquiryProduct").value.trim(),
       message: document.getElementById("enquiryMessage").value.trim()
