@@ -6357,6 +6357,13 @@ header nav {
 
 <script type="module">
 
+  import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+window.supabase = createClient(
+  "https://rmcmyrxeeqmifuqilyli.supabase.co",
+  "sb_publishable_dpWNw7vljcsLJLVFTlOdcg_PgfP4_uw"
+);
+
 let products = [];
 const productGrid = document.getElementById("productGrid");
 const modal = document.getElementById("productModal");
