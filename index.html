@@ -7150,9 +7150,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     cards.forEach(function (card) {
       const categoryMatch =
-        activeCategory !== null &&
-        (activeCategory === "all" ||
-         card.dataset.category === activeCategory);
+  activeCategory === null ||
+  activeCategory === "all" ||
+  card.dataset.category === activeCategory;
 
       const searchMatch =
         card.textContent.toLowerCase().includes(searchText);
