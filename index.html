@@ -6355,14 +6355,6 @@ header nav {
 </div>
 
 
-<script type="module">
-
-  import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-const supabase = createClient(
-  "https://rmcmyrxeeqmifuqilyli.supabase.co",
-  "sb_publishable_dpWNw7vljcsLJLVFTlOdcg_PgfP4_uw"
-);
 
 
 let products = [];
@@ -6892,10 +6884,7 @@ document.addEventListener("keydown", function(event) {
 </div>
   
 
-<script type="module">
-
-
-window.supabase = supabase;
+<script>
 (function () {
   const lightbox = document.getElementById("imageLightbox");
   const lightboxImage = document.getElementById("lightboxImage");
