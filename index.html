@@ -7310,30 +7310,14 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-<!-- FIREBASE ENQUIRY SAVE START -->
+<!-- SUPABASE ENQUIRY START -->
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyADHkR1H2zyHkUp5SBDWbpMKJpCtsZFNneo",
-  authDomain: "shanthi-engineering-works.firebaseapp.com",
-  projectId: "shanthi-engineering-works",
-  storageBucket: "shanthi-engineering-works.firebasestorage.app",
-  messagingSenderId: "619909039011",
-  appId: "1:619909039011:web:a561d677705bedefb4d016",
-  measurementId: "G-GDQ266ET18"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
+const supabase = createClient(
+  "https://rmcmyrxeeqmifuqilyli.supabase.co",
+  "sb_publishable_dpWNw7vljcsLJLVFTlOdcg_PgfP4_uw"
+);
 const enquiryForm = document.getElementById("enquiryForm");
 
 if (enquiryForm) {
@@ -7343,24 +7327,23 @@ if (enquiryForm) {
     const submitButton = enquiryForm.querySelector(
       'button[type="submit"], input[type="submit"]'
     );
-
     if (submitButton) submitButton.disabled = true;
 
     try {
-      await addDoc(collection(db, "enquiries"), {
-        name: document.getElementById("enquiryName")?.value.trim() || "",
-        company: document.getElementById("enquiryCompany")?.value.trim() || "",
-        phone: document.getElementById("enquiryPhone")?.value.trim() || "",
-        email: document.getElementById("enquiryEmail")?.value.trim() || "",
-        product: document.getElementById("enquiryProduct")?.value.trim() || "",
-        message: document.getElementById("enquiryMessage")?.value.trim() || "",
-        status: "New",
-        createdAt: serverTimestamp()
+      const { error } = await supabase.from("enquiries").insert({
+        name: document.getElementById("enquiryName").value.trim(),
+        company: document.getElementById("enquiryCompany").value.trim(),
+        phone: document.getElementById("enquiryPhone").value.trim(),
+        email: document.getElementById("enquiryEmail").value.trim(),
+        product: document.getElementById("enquiryProduct").value.trim(),
+        message: document.getElementById("enquiryMessage").value.trim(),
+        status: "New"
       });
+
+      if (error) throw error;
 
       alert("Enquiry submitted successfully!");
       enquiryForm.reset();
-
     } catch (error) {
       console.error("Enquiry save error:", error);
       alert("Enquiry could not be submitted. Please try again.");
@@ -7370,7 +7353,7 @@ if (enquiryForm) {
   });
 }
 </script>
-<!-- FIREBASE ENQUIRY SAVE END -->
+<!-- SUPABASE ENQUIRY END -->
 
   
 </body>
