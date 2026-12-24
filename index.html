@@ -6417,7 +6417,7 @@ function assetPath(path) {
 
 async function loadProducts() {
 
-  const { data, error } = await supabase
+  const { data, error } = await window.supabase
     .from("products")
     .select("*")
     .order("created_at", { ascending: false });
@@ -6440,6 +6440,7 @@ async function loadProducts() {
       specifications: item.specifications
     };
   });
+  window.products = products;
 
   productGrid.replaceChildren();
 
@@ -6892,12 +6893,9 @@ document.addEventListener("keydown", function(event) {
   
 
 <script type="module">
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-const supabase = createClient(
-  "https://rmcmyrxeeqmifuqilyli.supabase.co",
-  "sb_publishable_dpWNw7vljcsLJLVFTlOdcg_PgfP4_uw"
-);
+
+window.supabase = supabase;
 (function () {
   const lightbox = document.getElementById("imageLightbox");
   const lightboxImage = document.getElementById("lightboxImage");
@@ -7000,7 +6998,11 @@ function assetPath(path) {
   }
 }
   function changeOneImage() {
-    const product = products[index % products.length];
+    const productList = window.products || [];
+
+if (!productList.length) return;
+
+const product = productList[index % productList.length];
 
     if (changeRight) {
       rightImage.src = assetPath(product.image);
