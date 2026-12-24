@@ -7199,14 +7199,16 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-<!-- SUPABASE ENQUIRY START -->
+<!-- SUPABASE + EMAILJS ENQUIRY START -->
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import emailjs from "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm";
 
 const supabase = createClient(
   "https://rmcmyrxeeqmifuqilyli.supabase.co",
   "sb_publishable_dpWNw7vljcsLJLVFTlOdcg_PgfP4_uw"
 );
+
 const enquiryForm = document.getElementById("enquiryForm");
 
 if (enquiryForm) {
@@ -7216,37 +7218,57 @@ if (enquiryForm) {
     const submitButton = enquiryForm.querySelector(
       'button[type="submit"], input[type="submit"]'
     );
+
     if (submitButton) submitButton.disabled = true;
 
+    const enquiry = {
+      name: document.getElementById("enquiryName").value.trim(),
+      company: document.getElementById("enquiryCompany").value.trim(),
+      phone: document.getElementById("enquiryPhone").value.trim(),
+      email: document.getElementById("enquiryEmail").value.trim(),
+      product: document.getElementById("enquiryProduct").value.trim(),
+      message: document.getElementById("enquiryMessage").value.trim()
+    };
+
     try {
-      const { error } = await supabase.from("enquiries").insert({
-        name: document.getElementById("enquiryName").value.trim(),
-        company: document.getElementById("enquiryCompany").value.trim(),
-        phone: document.getElementById("enquiryPhone").value.trim(),
-        email: document.getElementById("enquiryEmail").value.trim(),
-        product: document.getElementById("enquiryProduct").value.trim(),
-        message: document.getElementById("enquiryMessage").value.trim(),
-        status: "New"
-      });
+      // STEP 1: SAVE ENQUIRY IN SUPABASE
+      const { error } = await supabase
+        .from("enquiries")
+        .insert({
+          ...enquiry,
+          status: "New"
+        });
 
       if (error) throw error;
 
-      alert("Enquiry submitted successfully!");
+      // STEP 2: SEND EMAIL NOTIFICATION
+      try {
+        await emailjs.send(
+          "service_svm8imj",
+          "template_mdk4zc6",
+          enquiry,
+          {
+            publicKey: "jd0w4ZNHfaiSL5EiO"
+          }
+        );
+
+        alert("Enquiry submitted successfully! Email notification sent.");
+      } catch (emailError) {
+        console.error("Email notification error:", emailError);
+        alert("Enquiry saved successfully, but email notification failed.");
+      }
+
       enquiryForm.reset();
+
     } catch (error) {
-      console.error("Enquiry save error:", error);
-      alert("Enquiry could not be submitted. Please try again.");
+      console.error("Supabase enquiry save error:", error);
+      alert("Enquiry could not be saved. Please try again.");
+
     } finally {
       if (submitButton) submitButton.disabled = false;
     }
   });
 }
 </script>
-<!-- SUPABASE ENQUIRY END -->
-
-  
-</body>
-</html>
-
-   
+<!-- SUPABASE + EMAILJS ENQUIRY END -->
 
