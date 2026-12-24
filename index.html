@@ -6356,163 +6356,7 @@ header nav {
 
 
 <script>
-const products = [
-  
-{
-  name: "100 kg Tonner Emergency Kit",
-  image: "product-01.png",
-  extraImages: [
-    "100%20kg%20emeregency%20kit%201.jpeg",
-     "100 kg kit.jpeg"
-  ],
-  description: "Specially designed to help control chlorine gas leaks from 100 kg tonners. It contains tools and sealing devices intended to help contain leaks and minimize hazardous gas release."
-},
-
-  {
-    name: "900 kg Tonner Emergency Kit",
-    image: "product-02.png",
-    extraImages: [
-  "900%20kg%20tonner%20emeregency%20kit%201.jpeg",
-      "900 kg kit.jpeg"
-],
-    description: "Specially designed to help control chlorine gas leaks from 900 kg tonners. It contains tools and sealing devices intended to help contain leaks and minimize hazardous gas release."
-  },
-  {
-    name: "Chlorine Leak Detector",
-   image: "chlorine-leak-detector-transparent.png",
-   extraImages: [
-  "chlorin%20leak%20detector%20%201.jpeg",
-  "chlorin%20leak%20detector%20%202.jpeg"
-],
-   description: "Monitors chlorine gas concentration and can provide audible or visual alarms when a leak is detected, depending on the model specifications."
-  },
-  {
-    name: "Safety Shower",
-    image: "product-04.png",
-    extraImages: [
-  "safety%20shower%201.jpeg",
-  "safety%20shower%202.jpeg"
-],
-
-    description: "Provides water for emergency washing when personnel are exposed to hazardous chemicals. Follow the equipment instructions and workplace emergency procedures."
-  },
- 
-{
- name: "100 kg Tonner Hood",
-  image: "product-05.png",
-  extraImages: [
-  "100%20kg%20Tonner%20Hood%201.jpeg",
-  "100%20kg%20Tonner%20Hood%202.jpeg"
-],
-
-  description: "Protective hood used to temporarily seal chlorine leaks from 100 kg tonners,helping minimize ga release until permanent repairs are made."
-},
-  {
-    name: "900 kg Tonner Hood",
-    image: "product-06.png",
-    extraImages: [
-  "900%20kg%20Tonner%20Hood%201.jpeg",
-  "900%20kg%20Tonner%20Hood%202.jpeg"
-],
-
-    description: "A leak-control hood designed for 900 kg chlorine tonners. Use only with the specified equipment and trained emergency response procedures."
-  },
-  {
-    name: "Safety Breathing Apparatus (SCBA)",
-    image: "product-07.png", 
-    extraImages: [
-  "Safety%20Breathing%20Apparatus%20(SCBA)%201.jpeg",
-  "Safety%20Breathing%20Apparatus%20(SCBA)%202.jpeg"
-],
-
-    description: "A self-contained breathing apparatus that supplies breathing air for suitable emergency and industrial applications. Selection and use require proper training."
-  },
-  {
-    name: "Glass Fronted FRP Cabinet for Breathing Apparatus",
-    image: "product-08.png",
-    extraImages: [
-  "Glass%20Fronted%20FRP%20Cabinet%20for%20Breathing%20Apparatus%201.jpeg",
-  "Glass%20Fronted%20FRP%20Cabinet%20for%20Breathing%20Apparatus%202.jpeg"
-],
-
-    description: "An FRP storage cabinet with a transparent front, intended to keep breathing apparatus accessible and protected during storage."
-  },
-  {
-    name: "Canister Type Respiratory Mask",
-    image: "product-09.png",
-  extraImages: [
-    "Canister%20Type%20Respiratory%20Mask%201.jpeg",
-    "Canister%20Type%20Respiratory%20Mask%202.jpeg"
-  ],
-  description: "A respiratory mask designed to work with compatible replaceable canisters. Confirm suitability for the specific gas and exposure conditions before use."
-},
- 
-{
-  name: "Wind Sock",
-  image: "product-10.png",
-  extraImages: [
-    "wind sock 1.jpeg",
-    "wind sock 2.jpeg"
-  ],
-  description: "A wind direction indicator used to identify wind direction and provide a visual indication of wind conditions."
-},
-
-  {
-    name: "PVC Apron",
-    image: "product-11.png",
-     extraImages: [
-    "PVC Apron 1.jpeg",
-    "PVC Apron 2.jpeg"
-  ],
-    description: "A PVC apron intended to help protect the wearer from liquid splashes during suitable handling operations. Check chemical compatibility before use."
-  },
-  {
-    name: "PVC Full Suit",
-    image: "product-12.png",
-    extraImages: [
-    "PVC Full Suit 1.jpeg",
-    "PVC Full Suit 2.jpeg"
-  ],
-    description: "A PVC protective suit intended for suitable industrial environments. Protection depends on the suit's specifications and chemical compatibility."
-  },
-  {
-    name: "Safety Gloves",
-    image: "product-13.png",
-    extraImages: [
-    "Safety Gloves 1.jpeg",
-    "Safety Gloves 2.jpeg"
-  ],
-    description: "Protective gloves intended for suitable industrial tasks. Select gloves according to the chemical, exposure risk and manufacturer specifications."
-  },
-  {
-    name: "Safety Helmet",
-    image: "product-14.png",
-    extraImages: [
-    "Safety Helmet 1.jpeg",
-    "Safety Helmet 2.jpeg"
-  ],
-    description: "An industrial safety helmet designed to help protect the head against specified workplace hazards."
-  },
-  {
-    name: "Safety Goggles",
-    image: "product-15.png",
-    extraImages: [
-    "Safety Goggles 1.jpeg",
-    "Safety Goggles 2.jpeg"
-  ],
-    description: "Protective goggles designed to help shield the eyes from specified workplace hazards such as splashes or particles."
-  },
-  {
-    name: "Safety Shoes",
-    image: "product-16.png",
-    extraImages: [
-    "Safety Shoes 1.jpeg",
-    "Safety shoes 2.jpeg"
-  ],
-    description: "Industrial safety shoes designed for workplace protection. Slip resistance and toe protection depend on the product's specifications."
-  }
-];
-
+let products = [];
 const productGrid = document.getElementById("productGrid");
 const modal = document.getElementById("productModal");
 const modalImage = null;
@@ -6562,7 +6406,35 @@ function assetPath(path) {
   }
 }
 
-products.forEach(function(product) {
+async function loadProducts() {
+
+  const { data, error } = await supabase
+    .from("products")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Products loading error:", error);
+    productError.hidden = false;
+    productError.textContent = "Products could not be loaded. Please try again.";
+    return;
+  }
+
+  products = (data || []).map(function(item) {
+    return {
+      id: item.id,
+      name: item.name,
+      image: item.main_image,
+      extraImages: item.extra_images || [],
+      model: item.model_number,
+      description: item.description,
+      specifications: item.specifications
+    };
+  });
+
+  productGrid.replaceChildren();
+
+  products.forEach(function(product) {
   const card = document.createElement("article");
   card.className = "product-card";
   card.dataset.category = productCategories[product.name] || "other";
@@ -6708,7 +6580,11 @@ modal.classList.add("show");
 });
 });
 
-  let selectedCategory = null;
+}
+
+loadProducts();
+
+let selectedCategory = null;
 function scrollProductGallery(direction) {
   const imageWidth = modalThumbnails.clientWidth;
 
@@ -7006,7 +6882,13 @@ document.addEventListener("keydown", function(event) {
 </div>
   
 
-<script>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const supabase = createClient(
+  "https://rmcmyrxeeqmifuqilyli.supabase.co",
+  "sb_publishable_dpWNw7vljcsLJLVFTlOdcg_PgfP4_uw"
+);
 (function () {
   const lightbox = document.getElementById("imageLightbox");
   const lightboxImage = document.getElementById("lightboxImage");
