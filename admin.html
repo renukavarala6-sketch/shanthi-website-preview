@@ -355,7 +355,7 @@ const supabase = createClient(
   "sb_publishable_dpWNw7vljcsLJLVFTlOdcg_PgfP4_uw"
 );
 
-const adminEmail = "renukavarala6@gmail.com";
+
 /* SUPABASE CONNECTION END */
 
 const $ = id => document.getElementById(id);
@@ -378,6 +378,7 @@ const productsContainer = $("productsContainer");
 const enquiriesContainer = $("enquiriesContainer");
 
 let currentUser = null;
+let currentRole = null;
 let editingProductId = null;
 let galleryImages = [];
 let currentImageIndex = 0;
@@ -388,7 +389,11 @@ function showMessage(text) {
 
 function isAdminUser() {
   return currentUser &&
-    currentUser.email?.toLowerCase() === adminEmail.toLowerCase();
+    ['owner', 'member'].includes(currentRole);
+}
+
+function isOwner() {
+  return currentRole === 'owner';
 }
 
 function showAdmin(loggedIn) {
@@ -398,40 +403,59 @@ function showAdmin(loggedIn) {
   $("password").style.display = loggedIn ? "none" : "block";
 }
 
+
+
+
+/* AUTHENTICATION START */
+
 async function handleSession(session) {
   currentUser = session?.user || null;
-
-  if (currentUser && !isAdminUser()) {
-    await supabase.auth.signOut();
-    currentUser = null;
-    showAdmin(false);
-    showMessage("Admin access denied.");
-    return;
-  }
-
-  showAdmin(!!currentUser);
+  currentRole = null;
 
   if (currentUser) {
-    showMessage("Supabase admin logged in.");
+    const { data, error } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', currentUser.id)
+      .single();
+
+    if (error || !data ||
+        !['owner', 'member'].includes(data.role)) {
+      await supabase.auth.signOut();
+      currentUser = null;
+      showAdmin(false);
+      showMessage('Admin access denied.');
+      return;
+    }
+
+    currentRole = data.role;
+    showAdmin(true);
+
+    showMessage(
+      currentRole === 'owner'
+        ? 'Owner logged in.'
+        : 'Member logged in.'
+    );
+
     await loadProducts();
   } else {
+    showAdmin(false);
     productsContainer.replaceChildren();
     enquiriesContainer.replaceChildren();
   }
 }
 
-/* AUTHENTICATION START */
 loginBtn.onclick = async () => {
-  const email = $("email").value.trim();
-  const password = $("password").value;
+  const email = $('email').value.trim();
+  const password = $('password').value;
 
   if (!email || !password) {
-    showMessage("Enter email and password.");
+    showMessage('Enter email and password.');
     return;
   }
 
   loginBtn.disabled = true;
-  showMessage("Logging in...");
+  showMessage('Logging in...');
 
   try {
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -441,45 +465,55 @@ loginBtn.onclick = async () => {
 
     if (error) throw error;
 
-    if (data.user.email?.toLowerCase() !== adminEmail.toLowerCase()) {
-      await supabase.auth.signOut();
-      throw new Error("Admin access denied.");
+    await handleSession(data.session);
+
+    if (currentUser) {
+      showMessage(
+        currentRole === 'owner'
+          ? 'Welcome Owner!'
+          : 'Welcome Admin Member!'
+      );
     }
-
-    currentUser = data.user;
-    showAdmin(true);
-    showMessage("Login successful.");
-
-    await loadProducts();
 
   } catch (error) {
     console.error(error);
-    showMessage("Login failed: " + error.message);
+    showMessage('Login failed: ' + error.message);
   } finally {
     loginBtn.disabled = false;
   }
 };
 
 supabase.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT" || event === "INITIAL_SESSION") {
-    void handleSession(session);
+  if (event === 'SIGNED_OUT') {
+    currentUser = null;
+    currentRole = null;
+    showAdmin(false);
   }
 });
 
-$("logoutBtn").onclick = async () => {
+// Restore existing login session
+const { data: sessionData } =
+  await supabase.auth.getSession();
+
+await handleSession(sessionData.session);
+
+$('logoutBtn').onclick = async () => {
   const { error } = await supabase.auth.signOut();
 
   if (error) {
-    showMessage("Logout failed: " + error.message);
+    showMessage('Logout failed: ' + error.message);
     return;
   }
 
   currentUser = null;
+  currentRole = null;
   resetProductForm();
   showAdmin(false);
-  showMessage("Logged out.");
+  showMessage('Logged out.');
 };
+
 /* AUTHENTICATION END */
+
 
 /* ADMIN NAVIGATION START */
 $("productsTab").onclick = () => {
@@ -632,7 +666,11 @@ async function loadProducts() {
     del.className = "delete-btn";
     del.onclick = () => deleteProduct(product.id, product.name);
 
-    actions.append(edit, del);
+   if (isOwner()) {
+  actions.append(edit, del);
+} else {
+  actions.append(edit);
+}
     item.append(image, title, model, description, specs, count, actions);
     productsContainer.appendChild(item);
   });
@@ -746,7 +784,10 @@ productForm.onsubmit = async event => {
 
 /* DELETE PRODUCT START */
 async function deleteProduct(id, name) {
-  if (!isAdminUser()) return;
+  if (!isOwner()) {
+    showMessage("Only Owner can delete products.");
+    return;
+  }
 
   if (!confirm(`Are you sure you want to delete "${name}"?`)) return;
 
@@ -856,3 +897,5 @@ async function loadEnquiries() {
 $("refreshEnquiriesBtn").onclick = loadEnquiries;
 /* WEBSITE ENQUIRIES END */
 </script>
+  </body>
+</html>
