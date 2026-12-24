@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,9 +7,7 @@
 <title>Admin Login</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -89,61 +87,66 @@ a {
   </form>
 
   <p id="message"></p>
-
   <a href="index.html">Back to Website</a>
 </div>
 
 <script type="module">
-import { initializeApp }
-  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-import {
-  getAuth,
-  signInWithEmailAndPassword
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const supabase = createClient(
+  'https://rmcmyrxeeqmifuqilyli.supabase.co',
+  'sb_publishable_dpWNw7vljcsLJLVFTlOdcg_PgfP4_uw'
+);
 
-const firebaseConfig = {
-  apiKey: "AIzaSyADHkR1H2zyHUp5SBDWbpMKJpCtsZFNneo",
-  authDomain: "shanthi-engineering-works.firebaseapp.com",
-  projectId: "shanthi-engineering-works",
-  storageBucket: "shanthi-engineering-works.firebasestorage.app",
-  messagingSenderId: "619909039011",
-  appId: "1:619909039011:web:a561d677705bedefb4d016",
-  measurementId: "G-GDQ266ET18"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-
-document.getElementById("loginForm").addEventListener("submit",
-  async function(event) {
+document.getElementById('loginForm').addEventListener(
+  'submit', async function(event) {
     event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const message = document.getElementById("message");
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const message = document.getElementById('message');
 
-    message.textContent = "Signing in...";
+    message.textContent = 'Signing in...';
 
     try {
-      const result = await signInWithEmailAndPassword(
-        auth, email, password
-      );
+      const { data, error } =
+        await supabase.auth.signInWithPassword({
+          email, password
+        });
 
-     if (result.user.email === "renukavarala6@gmail.com") {
-  message.textContent = "Login successful. Opening admin page...";
+      if (error) throw error;
 
-  window.location.href = "admin.html";
+      const { data: roleData, error: roleError } =
+        await supabase
+          .from('user_roles')
+          .select('role')
+          .eq('user_id', data.user.id)
+          .single();
 
-      } else {
-        await auth.signOut();
-        message.textContent = "Admin access denied.";
+      if (roleError || !roleData) {
+        await supabase.auth.signOut();
+        throw new Error('Admin access denied.');
       }
+
+      if (!['owner', 'member'].includes(roleData.role)) {
+        await supabase.auth.signOut();
+        throw new Error('Unauthorized account.');
+      }
+
+      message.textContent = 'Login successful...';
+      window.location.href = 'admin.html';
+
     } catch (error) {
-      message.textContent = "Login failed. Check your email and password.";
+      message.textContent =
+        error.message === 'Admin access denied.' ||
+        error.message === 'Unauthorized account.'
+          ? error.message
+          : 'Login failed. Check email and password.';
     }
-  });
+  }
+);
 </script>
 </body>
 </html>
-
+```
