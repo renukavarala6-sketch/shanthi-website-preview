@@ -5840,9 +5840,36 @@ header nav {
 
 
 
+/* EMAIL VALIDATION START */
+
+#enquiryEmail:invalid:not(:placeholder-shown) {
+  border: 1px solid #dc2626;
+  outline-color: #dc2626;
+}
+
+#enquiryEmail:focus:invalid {
+  border-color: #dc2626;
+}
+
+/* EMAIL VALIDATION END */
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
 
 
 
@@ -6824,8 +6851,8 @@ document.addEventListener("keydown", function(event) {
         <div class="enquiry-field">
           <label for="enquiryCompany">Company Name</label>
           <input id="enquiryCompany" type="text" name="Company"
-            placeholder="Enter company name"
-            autocomplete="organization">
+  placeholder="Enter company name"
+  autocomplete="organization" required>
         </div>
         
 <!-- PHONE NUMBER FIELD START -->
@@ -6854,25 +6881,21 @@ document.addEventListener("keydown", function(event) {
 <!-- PHONE NUMBER FIELD END -->
 
 
+
 <!-- EMAIL FIELD START -->
 <div class="enquiry-field">
   <label for="enquiryEmail">Email Address *</label>
-
-  <div class="email-input-wrap">
-    <input
-      id="enquiryEmail"
-      type="text"
-      name="Email"
-      placeholder="Enter email username"
-      pattern="[A-Za-z0-9._%+-]+"
-      title="Enter your Gmail username"
-      autocomplete="off"
-      required
-    >
-    <span class="email-suffix">@gmail.com</span>
-  </div>
+  <input
+    id="enquiryEmail"
+    type="email"
+    name="Email"
+    placeholder="Enter your complete email address"
+    autocomplete="email"
+    required
+  >
 </div>
 <!-- EMAIL FIELD END -->
+
 
 
       
@@ -6901,11 +6924,11 @@ document.addEventListener("keydown", function(event) {
         </div>
 
         <div class="enquiry-field enquiry-full">
-          <label for="enquiryMessage">Your Enquiry *</label>
-          <textarea id="enquiryMessage" name="Message"
-            placeholder="Describe your product requirements..."
-            rows="5" required></textarea>
-        </div>
+  <label for="enquiryMessage">Additional Requirements (Optional)</label>
+  <textarea id="enquiryMessage" name="Message"
+    placeholder="Please share any additional requirements or questions..."
+    rows="5"></textarea>
+</div>
       </div>
 
       <button type="submit" class="enquiry-submit">
@@ -7315,27 +7338,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const phone = document.getElementById("enquiryPhone");
-  const email = document.getElementById("enquiryEmail");
-  const form = document.getElementById("enquiryForm");
 
-  if (!phone || !email || !form) return;
+  if (!phone) return;
 
-  // Allow only 10 digits
   phone.addEventListener("input", function () {
     this.value = this.value.replace(/\D/g, "").slice(0, 10);
   });
-
-  // Add Gmail domain automatically on form submission
-  form.addEventListener("submit", function () {
-    const username = email.value.trim();
-
-    if (username && !username.includes("@")) {
-      email.value = username + "@gmail.com";
-    }
-  }, true);
 });
 </script>
 
