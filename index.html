@@ -6005,29 +6005,47 @@ header nav {
   animation-play-state: paused;
 }
 
+/* CONTINUOUS CLIENT LOGO SCROLL START */
+
+.clients-marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+.clients-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: 65px;
+  animation: clientsScroll 15s linear infinite;
+  will-change: transform;
+}
+
+.client-logo {
+  width: 180px;
+  height: 110px;
+  flex: 0 0 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.client-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
 @keyframes clientsScroll {
-  from {
+  0% {
     transform: translateX(0);
   }
-  to {
+  100% {
     transform: translateX(-50%);
   }
 }
 
-@media (max-width: 600px) {
-  .clients-track {
-    gap: 35px;
-    animation-duration: 18s;
-  }
-
-  .client-logo {
-    width: 130px;
-    height: 85px;
-  }
-}
-
-/* OUR CLIENTS SECTION END */
-
+/* CONTINUOUS CLIENT LOGO SCROLL END */
 
 
 
