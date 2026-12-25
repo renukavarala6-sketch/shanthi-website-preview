@@ -6014,11 +6014,16 @@ header nav {
 
 .clients-track {
   display: flex;
-  align-items: center;
   width: max-content;
-  gap: 65px;
-  animation: clientsScroll 15s linear infinite;
+  animation: clientsScroll 18s linear infinite;
   will-change: transform;
+}
+
+.clients-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 65px;
+  padding-right: 65px;
 }
 
 .client-logo {
@@ -6037,15 +6042,17 @@ header nav {
 }
 
 @keyframes clientsScroll {
-  0% {
+  from {
     transform: translateX(0);
   }
-  100% {
+  to {
     transform: translateX(-50%);
   }
 }
 
-/* CONTINUOUS CLIENT LOGO SCROLL END */
+.clients-marquee:hover .clients-track {
+  animation-play-state: paused;
+}
 
 
 
@@ -6150,44 +6157,45 @@ header nav {
   </div>
 
   <div class="clients-marquee">
-    <div class="clients-track">
+    <!-- CONTINUOUS CLIENT SCROLL START -->
+<div class="clients-marquee">
+  <div class="clients-track">
 
+    <!-- FIRST SET -->
+    <div class="clients-group">
       <div class="client-logo">
         <img src="BWSSB_Logo.png" alt="BWSSB">
       </div>
-
       <div class="client-logo">
         <img src="HMWSSB_Logo-removebg-preview.png" alt="HMWSSB">
       </div>
-
       <div class="client-logo">
         <img src="Indian_Railways.png" alt="Indian Railways">
       </div>
-
       <div class="client-logo">
         <img src="Uttarakhand_logo-removebg-preview (1).png" alt="Uttarakhand">
       </div>
-
-      <!-- Duplicate logos for continuous scrolling -->
-      <div class="client-logo">
-        <img src="BWSSB_Logo.png" alt="BWSSB">
-      </div>
-
-      <div class="client-logo">
-        <img src="HMWSSB_Logo-removebg-preview.png" alt="HMWSSB">
-      </div>
-
-      <div class="client-logo">
-        <img src="Indian_Railways.png" alt="Indian Railways">
-      </div>
-
-      <div class="client-logo">
-        <img src="Uttarakhand_logo-removebg-preview (1).png" alt="Uttarakhand">
-      </div>
-
     </div>
-  </div>
 
+    <!-- DUPLICATE SET -->
+    <div class="clients-group" aria-hidden="true">
+      <div class="client-logo">
+        <img src="BWSSB_Logo.png" alt="">
+      </div>
+      <div class="client-logo">
+        <img src="HMWSSB_Logo-removebg-preview.png" alt="">
+      </div>
+      <div class="client-logo">
+        <img src="Indian_Railways.png" alt="">
+      </div>
+      <div class="client-logo">
+        <img src="Uttarakhand_logo-removebg-preview (1).png" alt="">
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- CONTINUOUS CLIENT SCROLL END -->
 </section>
 <!-- OUR CLIENTS SECTION END -->
 
