@@ -5947,7 +5947,86 @@ header nav {
 
 /* FLOATING WHATSAPP BUTTON STYLE END */
 
+/* OUR CLIENTS SECTION START */
 
+.our-clients-section {
+  width: 100%;
+  padding: 35px 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.clients-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.clients-heading h2 {
+  color: #183b5b;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.clients-heading p {
+  color: #667788;
+  font-size: 14px;
+}
+
+.clients-marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+.clients-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: 65px;
+  animation: clientsScroll 25s linear infinite;
+}
+
+.client-logo {
+  width: 180px;
+  height: 110px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.client-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.clients-marquee:hover .clients-track {
+  animation-play-state: paused;
+}
+
+@keyframes clientsScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 600px) {
+  .clients-track {
+    gap: 35px;
+    animation-duration: 18s;
+  }
+
+  .client-logo {
+    width: 130px;
+    height: 85px;
+  }
+}
+
+/* OUR CLIENTS SECTION END */
 
 
 
@@ -6043,6 +6122,60 @@ header nav {
       <p>Contact us for product information.</p>
     </div>
   </section>
+
+<!-- OUR CLIENTS SECTION START -->
+<section id="our-clients" class="our-clients-section">
+
+  <div class="clients-heading">
+    <h2>OUR CLIENTS</h2>
+    <p>Trusted by leading organizations</p>
+  </div>
+
+  <div class="clients-marquee">
+    <div class="clients-track">
+
+      <div class="client-logo">
+        <img src="BWSSB_Logo.png" alt="BWSSB">
+      </div>
+
+      <div class="client-logo">
+        <img src="HMWSSB_Logo-removebg-preview.png" alt="HMWSSB">
+      </div>
+
+      <div class="client-logo">
+        <img src="Indian_Railways.png" alt="Indian Railways">
+      </div>
+
+      <div class="client-logo">
+        <img src="Uttarakhand_logo-removebg-preview (1).png" alt="Uttarakhand">
+      </div>
+
+      <!-- Duplicate logos for continuous scrolling -->
+      <div class="client-logo">
+        <img src="BWSSB_Logo.png" alt="BWSSB">
+      </div>
+
+      <div class="client-logo">
+        <img src="HMWSSB_Logo-removebg-preview.png" alt="HMWSSB">
+      </div>
+
+      <div class="client-logo">
+        <img src="Indian_Railways.png" alt="Indian Railways">
+      </div>
+
+      <div class="client-logo">
+        <img src="Uttarakhand_logo-removebg-preview (1).png" alt="Uttarakhand">
+      </div>
+
+    </div>
+  </div>
+
+</section>
+<!-- OUR CLIENTS SECTION END -->
+
+
+
+  
 
   <section id="about" class="about-redesign">
     
