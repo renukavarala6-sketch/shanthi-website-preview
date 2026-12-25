@@ -5883,6 +5883,30 @@ header nav {
 /* CONTACT US FULL WIDTH FIX END */
 
 
+/* CONTACT DETAILS SINGLE ROW START */
+
+#contact .reference-contact-details {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  gap: 15px;
+  align-items: center;
+}
+
+#contact .reference-detail {
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  #contact .reference-contact-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* CONTACT DETAILS SINGLE ROW END */
+
 
 
 
@@ -6412,13 +6436,15 @@ header nav {
 
     <div class="reference-contact-details">
 
-      <a href="tel:+919876543210" class="reference-detail">
-        <span class="reference-detail-icon">☎</span>
-        <span>
-          <strong>+91 98765 43210</strong>
-          <small>Call Us</small>
-        </span>
-      </a>
+     
+<a href="tel:+919063133521" class="reference-detail">
+  <span class="reference-detail-icon">☎</span>
+  <span>
+    <strong>+91 90631 33521</strong>
+    <small>Call Us</small>
+  </span>
+</a>
+
 
 
       
