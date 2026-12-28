@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- PRODUCT DETAILS PAGE START -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Product details from Shanthi Engineering Works and Consultants.">
+  <title>Product Details | Shanthi Engineering Works</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="product-details-header">
+    <a class="product-details-brand" href="index.html#products">
+      <img src="assets/images/SEW_Logo.jpg-removebg-preview%20(1).png"
+           alt="Shanthi Engineering Works Logo">
+      <span>Shanthi Engineering Works and Consultants</span>
+    </a>
+  </header>
+
+  <main class="product-details-main">
+    <a class="product-back-link product-back-link-bottom" href="index.html#products">
+      Back to Products
+    </a>
+    <p id="productDetailsError" class="empty-message" role="alert" hidden></p>
+    <article id="productDetails" class="product-details-card" hidden>
+      <div id="productDetailsGallery" class="product-details-gallery">
+        <!-- PRODUCT IMAGE VIEWER START -->
+        <div class="product-image-viewer">
+          <div id="productImageViewport" class="product-image-viewport"
+               role="group" aria-label="Zoomable product image" tabindex="0">
+            <img id="productMainImage" alt="" draggable="false">
+            <p id="productImageStatus" class="product-image-status" aria-live="polite"></p>
+          </div>
+          <div id="productImageThumbnails" class="product-image-thumbnails"
+               role="group" aria-label="Available product images"></div>
+          <div class="product-image-controls" aria-label="Image controls">
+            <button type="button" id="productZoomReset">Reset zoom</button>
+          </div>
+          <p class="product-image-help">Scroll to zoom, drag to explore, or reset the image view.</p>
+        </div>
+        <!-- PRODUCT IMAGE VIEWER END -->
+      </div>
+      <div class="product-details-content">
+        <p class="product-details-eyebrow">PRODUCT DETAILS</p>
+        <h1 id="productDetailsName"></h1>
+        <p class="product-details-model">
+          <strong>Model Number:</strong>
+          <span id="productDetailsModel"></span>
+        </p>
+        <section class="product-details-section" aria-labelledby="productDescriptionHeading">
+          <h2 id="productDescriptionHeading">Description</h2>
+          <p id="productDetailsDescription"></p>
+        </section>
+        <section class="product-details-section" aria-labelledby="productSpecificationsHeading">
+          <h2 id="productSpecificationsHeading">Specifications</h2>
+          <div id="productDetailsSpecifications"></div>
+        </section>
+        <!-- PRODUCT DETAILS ENQUIRY CTA START -->
+        <a id="productEnquiryButton" class="product-enquiry-now">
+          Enquiry Now
+        </a>
+        <!-- PRODUCT DETAILS ENQUIRY CTA END -->
+      </div>
+    </article>
+  </main>
+
+  <script type="module" src="assets/js/product-details.js"></script>
+  <!-- PRODUCT THUMBNAIL HORIZONTAL WHEEL SCROLL START -->
+  <script>
+    (function () {
+      const thumbnails = document.getElementById("productImageThumbnails");
+      if (!thumbnails) return;
+
+      thumbnails.addEventListener("wheel", function (event) {
+        const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY)
+          ? event.deltaX
+          : event.deltaY;
+
+        if (!delta || thumbnails.scrollWidth <= thumbnails.clientWidth) return;
+
+        const unit = event.deltaMode === 1
+          ? 16
+          : event.deltaMode === 2
+            ? thumbnails.clientWidth
+            : 1;
+        const maxScroll = thumbnails.scrollWidth - thumbnails.clientWidth;
+        const nextScroll = Math.max(
+          0,
+          Math.min(maxScroll, thumbnails.scrollLeft + delta * unit)
+        );
+
+        if (nextScroll === thumbnails.scrollLeft) return;
+        event.preventDefault();
+        thumbnails.scrollLeft = nextScroll;
+      }, { passive: false });
+    })();
+  </script>
+  <!-- PRODUCT THUMBNAIL HORIZONTAL WHEEL SCROLL END -->
+</body>
+<!-- PRODUCT DETAILS PAGE END -->
+</html>
