@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Us | Shanthi Engineering Works and Consultants.">
+  <title>Contact Us | Shanthi Engineering Works</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+<header>
+     <div class="brand">
+      <img src="assets/images/SEW_Logo.jpg-removebg-preview%20(1).png"
+           alt="Shanthi Engineering Works Logo">
+      <h2>Shanthi Engineering Works and Consultants</h2>
+    </div>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <div class="products-nav-item">
+    <a href="products.html">Products</a>
+    <!-- PRODUCT CATEGORY DROPDOWN START -->
+<div class="products-dropdown">
+  <button type="button" data-category="all">All Products</button>
+  <button type="button" data-category="chlorine">Chlorine Safety</button>
+  <button type="button" data-category="personal">Personal Safety</button>
+  <button type="button" data-category="emergency">Emergency Equipment</button>
+</div>
+<!-- PRODUCT CATEGORY DROPDOWN END -->
+      </div>
+    <a href="products.html#applications">Applications</a>
+
+<a
+  href="#brochureEnquiryModal"
+  id="viewBrochureLink"
+  aria-haspopup="dialog"
+>
+  View Brochure
+</a>
+
+<a href="contact.html">Contact</a>
+    <a href="contact.html#enquiry">Enquiry</a>
+    <a href="login.html">Admin Login</a>
+  </nav>
+</header>
+<main id="mainContent">
+<section id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-box">
+      <p>
+        For product details, specifications and enquiries,
+        please contact Shanthi Engineering Works and Consultants.
+      </p>
+      <p>We welcome your product-related enquiries.</p>
+      
+
+<!-- UPDATED CONTACT DESIGN START -->
+<div class="reference-contact-layout" style="grid-template-columns: 1fr;">
+
+  <div class="reference-contact-info" style="width: 100%;">
+
+    <div class="reference-eyebrow">
+      LET'S CONNECT <span></span>
+    </div>
+
+    <h2>We're Here to Help You</h2>
+
+    <p class="reference-description">
+      For product details, specifications and enquiries,
+      please contact Shanthi Engineering Works and Consultants.
+    </p>
+
+    <p class="reference-welcome">
+      We welcome your product-related enquiries.<br>
+      Our team looks forward to hearing from you.
+    </p>
+
+    <div class="reference-contact-details">
+
+     
+<a href="tel:+919063133521" class="reference-detail">
+  <span class="reference-detail-icon">☎</span>
+  <span>
+    <strong>+91 90631 33521</strong>
+    <small>Call Us</small>
+  </span>
+</a>
+
+
+
+      
+<!-- WHATSAPP CONTACT START -->
+<a
+  href="https://wa.me/919063133521"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="reference-detail"
+>
+  <span class="reference-detail-icon">
+    <i class="fa-brands fa-whatsapp"></i>
+  </span>
+  <span>
+    <strong>+91 90631 33521</strong>
+    <small>Chat with us on WhatsApp</small>
+  </span>
+</a>
+<!-- WHATSAPP CONTACT END -->
+
+
+      <a href="mailto:info@cindrellaindustries.in"
+         class="reference-detail">
+        <span class="reference-detail-icon">✉</span>
+        <span>
+          <strong>info@cindrellaindustries.in</strong>
+          <small>Email Us</small>
+        </span>
+      </a>
+
+      
+<a
+  href="https://www.google.com/maps/search/?api=1&amp;query=Marks%20Ashoka%20Elegance%2C%20Hyderabad%2C%20Telangana"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="reference-detail"
+>
+  <span class="reference-detail-icon">📍</span>
+  <span>
+    <strong>Marks Ashoka Elegance, Hyderabad, Telangana</strong>
+    <small>View Office Location on Google Maps</small>
+  </span>
+</a>
+
+
+    </div>
+
+    <a href="#enquiry" class="reference-contact-button">
+      Get in Touch <span>→</span>
+    </a>
+
+  </div>
+</div>
+<!-- UPDATED CONTACT DESIGN END -->
+
+    </div>
+  </section>
+</main>
+
+<!-- Premium Product Enquiry Section -->
+<section id="enquiry">
+  <div class="enquiry-heading">
+    <p class="enquiry-eyebrow">LET'S WORK TOGETHER</p>
+    <h2>Product Enquiry</h2>
+    <p>Tell us your requirements. Our team welcomes your product-related enquiries.</p>
+  </div>
+
+  <div class="enquiry-card">
+    <div class="enquiry-card-header">
+      <h3>Send Your Enquiry</h3>
+      <p>Fill in the details below to enquire about our products.</p>
+    </div>
+
+    <!-- FIREBASE ENQUIRY FORM START -->
+<form id="enquiryForm">
+<!-- FIREBASE ENQUIRY FORM END -->
+
+      <input type="hidden" name="_subject" value="New Product Enquiry">
+
+      <div class="enquiry-fields">
+        <div class="enquiry-field">
+          <label for="enquiryName">Your Name *</label>
+          <input id="enquiryName" type="text" name="Name"
+            placeholder="Enter your full name"
+            autocomplete="name" required>
+        </div>
+
+        <div class="enquiry-field">
+          <label for="enquiryCompany">Company Name *</label>
+          <input id="enquiryCompany" type="text" name="Company"
+  placeholder="Enter company name"
+  autocomplete="organization" required>
+        </div>
+        
+<!-- PHONE NUMBER FIELD START -->
+<div class="enquiry-field">
+  <label for="enquiryPhone">Phone Number *</label>
+
+  <div class="phone-input-wrap">
+    <span class="phone-prefix">+91</span>
+    <input
+      id="enquiryPhone"
+      type="tel"
+      name="Phone"
+      placeholder="Enter 10 digit number"
+      inputmode="numeric"
+      maxlength="10"
+      pattern="[0-9]{10}"
+      autocomplete="tel-national"
+      required
+    >
+  </div>
+
+  <small id="phoneError" class="field-error">
+    Please enter exactly 10 digits.
+  </small>
+</div>
+<!-- PHONE NUMBER FIELD END -->
+
+
+
+<!-- EMAIL FIELD START -->
+<div class="enquiry-field">
+  <label for="enquiryEmail">Email Address *</label>
+  <input
+    id="enquiryEmail"
+    type="email"
+    name="Email"
+    placeholder="Enter your complete email address"
+    autocomplete="email"
+    required
+  >
+</div>
+<!-- EMAIL FIELD END -->
+
+
+
+      
+
+        <div class="enquiry-field enquiry-full">
+          <label for="enquiryProduct">Select Product *</label>
+          <select id="enquiryProduct" name="Product" required>
+            <option value="">Select a Product</option>
+            <option value="100 kg Tonner Emergency Kit">100 kg Tonner Emergency Kit</option>
+            <option value="900 kg Tonner Emergency Kit">900 kg Tonner Emergency Kit</option>
+            <option value="Chlorine Leak Detector">Chlorine Leak Detector</option>
+            <option value="Safety Shower">Safety Shower</option>
+            <option value="100 kg Tonner Hood">100 kg Tonner Hood</option>
+            <option value="900 kg Tonner Hood">900 kg Tonner Hood</option>
+            <option value="Safety Breathing Apparatus (SCBA)">Safety Breathing Apparatus (SCBA)</option>
+            <option value="Glass Fronted FRP Cabinet for Breathing Apparatus">Glass Fronted FRP Cabinet for Breathing Apparatus</option>
+            <option value="Respiratory Mask">Respiratory Mask</option>
+            <option value="Wind Sock">Wind Sock</option>
+            <option value="PVC Apron">PVC Apron</option>
+            <option value="PVC Suit">PVC Suit</option>
+            <option value="Safety Gloves">Safety Gloves</option>
+            <option value="Safety Helmet">Safety Helmet</option>
+            <option value="Safety Goggles">Safety Goggles</option>
+            <option value="Safety Shoes">Safety Shoes</option>
+          </select>
+        </div>
+
+        <div class="enquiry-field enquiry-full">
+  <label for="enquiryMessage">Additional Requirements (Optional)</label>
+  <textarea id="enquiryMessage" name="Message"
+    placeholder="Please share any additional requirements or questions..."
+    rows="5"></textarea>
+</div>
+      </div>
+
+      <button type="submit" class="enquiry-submit">
+        Submit Enquiry <span aria-hidden="true">→</span>
+      </button>
+      <p class="enquiry-required">* Required fields</p>
+    </form>
+  </div>
+</section>
+<footer class="main-footer">
+
+  <div class="footer-container">
+
+   <!-- Services -->
+<div class="footer-column">
+  <h3>Services We Provide</h3>
+  <a href="products.html">Industrial Safety Equipment</a>
+  <a href="products.html">Safety Services</a>
+  <a href="products.html">Chlorine Emergency Kits</a>
+  <a href="products.html">Industrial Gas Monitoring Systems</a>
+</div>
+
+<!-- Services & Categories -->
+<div class="footer-column">
+  <h3>Services We Provide</h3>
+
+  <h4>Industrial Safety</h4>
+  <a href="products.html">Safety Equipment</a>
+  <a href="products.html">Safety Shower</a>
+  <a href="products.html">Breathing Apparatus</a>
+
+  <h4>Chlorine Safety</h4>
+  <a href="products.html">Chlorine Emergency Kits</a>
+  <a href="products.html">Chlorine Handling Equipment</a>
+
+  <h4>Gas Detection</h4>
+  <a href="products.html">Industrial Gas Monitoring Systems</a>
+  <a href="products.html">Chlorine Leak Detectors</a>
+</div>
+
+    
+    <!-- Quick Links -->
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="products.html">Products</a>
+      <a href="products.html#applications">Applications</a>
+      <a href="contact.html#enquiry">Enquiry</a>
+    </div>
+
+   
+<!-- Contact Us START -->
+<div class="footer-column">
+  <h3>Contact Us</h3>
+
+  <p>
+    <strong>Email:</strong><br>
+    <a href="mailto:info@cindrellaindustries.in">
+      info@cindrellaindustries.in
+    </a>
+  </p>
+
+  <p>
+    <strong>Address:</strong>
+    <br>
+    <a
+      href="https://www.google.com/maps/search/?api=1&amp;query=Marks%20Ashoka%20Elegance%2C%20Hyderabad%2C%20Telangana"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Marks Ashoka Elegance, Hyderabad, Telangana<br>
+      📍 View on Google Maps
+    </a>
+  </p>
+</div>
+<!-- Contact Us END -->
+
+<div class="footer-column">
+    <h3>Connect With Us</h3>
+
+    <div class="footer-social-icons">
+        <a href="#" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="#" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="#" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+</div>
+   
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Shanthi Engineering Works and Consultants.
+    All rights reserved.
+  </div>
+
+</footer>
+
+<script src="assets/js/site.js"></script>
+
+<script type="module" src="assets/js/site-enquiry.js"></script>
+<div
+  id="brochureEnquiryModal"
+  class="brochure-enquiry-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="brochureEnquiryTitle"
+  aria-hidden="true"
+>
+  <div class="brochure-enquiry-dialog">
+    <button
+      type="button"
+      class="brochure-enquiry-close"
+      aria-label="Close brochure enquiry"
+    >&times;</button>
+    <h2 id="brochureEnquiryTitle">View Our Brochure</h2>
+    <p>Please share your details to view the brochure.</p>
+
+    <form id="brochureEnquiryForm">
+      <label for="brochureName">Name</label>
+      <input
+        id="brochureName"
+        name="name"
+        type="text"
+        autocomplete="name"
+        required
+      >
+
+      <label for="brochureCompany">Company Name</label>
+      <input
+        id="brochureCompany"
+        name="company"
+        type="text"
+        autocomplete="organization"
+        required
+      >
+
+      <label for="brochureMobile">Mobile Number</label>
+      <div class="brochure-mobile-input">
+        <span aria-hidden="true">+91</span>
+        <input
+          id="brochureMobile"
+          name="mobile"
+          type="tel"
+          inputmode="numeric"
+          autocomplete="tel-national"
+          maxlength="10"
+          pattern="[0-9]{10}"
+          aria-describedby="brochureEnquiryError"
+          required
+        >
+      </div>
+
+      <label for="brochureEmail">Email Address</label>
+      <input
+        id="brochureEmail"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+      >
+
+      <p
+        id="brochureEnquiryError"
+        class="brochure-enquiry-error"
+        role="alert"
+        aria-live="polite"
+      ></p>
+      <button type="submit" class="brochure-enquiry-submit">
+        Submit &amp; View Brochure
+      </button>
+    </form>
+  </div>
+</div>
+<!-- FLOATING WHATSAPP BUTTON START -->
+<a
+  href="https://wa.me/919063133521"
+  class="floating-whatsapp"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with us on WhatsApp"
+  title="Chat with us on WhatsApp"
+>
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+<!-- FLOATING WHATSAPP BUTTON END -->
+</body>
+</html>

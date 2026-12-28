@@ -13,7 +13,6 @@ const imageViewport = document.getElementById("productImageViewport");
 const mainImage = document.getElementById("productMainImage");
 const imageThumbnails = document.getElementById("productImageThumbnails");
 const imageStatus = document.getElementById("productImageStatus");
-const zoomResetButton = document.getElementById("productZoomReset");
 const MAX_ZOOM = 5;
 
 // PRODUCT IMAGE ARROW NAVIGATION START
@@ -23,19 +22,13 @@ imageNavigation.setAttribute("role", "group");
 imageNavigation.setAttribute("aria-label", "Product image navigation");
 imageNavigation.hidden = true;
 
-const previousImageButton = document.createElement("button");
-previousImageButton.type = "button";
-previousImageButton.textContent = "<";
-previousImageButton.setAttribute("aria-label", "Previous product image");
-previousImageButton.disabled = true;
-
 const nextImageButton = document.createElement("button");
 nextImageButton.type = "button";
 nextImageButton.textContent = ">";
 nextImageButton.setAttribute("aria-label", "Next product image");
 nextImageButton.disabled = true;
 
-imageNavigation.append(previousImageButton, nextImageButton);
+imageNavigation.append(nextImageButton);
 imageViewport.append(imageNavigation);
 // PRODUCT IMAGE ARROW NAVIGATION END
 
@@ -170,17 +163,14 @@ function renderImageGallery(images) {
   imageThumbnails.replaceChildren();
   imageThumbnails.hidden = true;
   imageNavigation.hidden = images.length <= 1;
-  previousImageButton.disabled = images.length <= 1;
   nextImageButton.disabled = images.length <= 1;
 
   if (!images.length) {
     mainImage.hidden = true;
     imageStatus.textContent = "Product images are not available.";
-    zoomResetButton.disabled = true;
     return;
   }
 
-  zoomResetButton.disabled = false;
   showProductImage(0);
 }
 
@@ -242,15 +232,10 @@ function setupImageViewer() {
   imageNavigation.addEventListener("pointerdown", function (event) {
     event.stopPropagation();
   });
-  previousImageButton.addEventListener("click", function () {
-    showProductImage(currentImageIndex - 1);
-  });
   nextImageButton.addEventListener("click", function () {
     showProductImage(currentImageIndex + 1);
   });
   // PRODUCT IMAGE ARROW NAVIGATION END
-
-  zoomResetButton.addEventListener("click", resetImageView);
 
   window.addEventListener("resize", applyImageTransform);
 }
@@ -278,7 +263,7 @@ function renderProduct(product) {
   renderImageGallery(images);
   // PRODUCT DETAILS ENQUIRY URL START
   document.getElementById("productEnquiryButton").href =
-    "index.html?productId=" + encodeURIComponent(product.id) + "#enquiry";
+    "contact.html?product=" + encodeURIComponent(product.name) + "#enquiry";
   // PRODUCT DETAILS ENQUIRY URL END
 
   detailsView.hidden = false;
