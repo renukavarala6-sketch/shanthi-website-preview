@@ -6,69 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Login</title>
 
-<style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #e8f1ff;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.login-box {
-  background: white;
-  padding: 35px;
-  width: 90%;
-  max-width: 380px;
-  border-radius: 12px;
-  box-shadow: 0 5px 20px #0002;
-}
-
-h2 {
-  text-align: center;
-  color: #10233f;
-}
-
-p {
-  text-align: center;
-  color: #555;
-}
-
-input {
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-}
-
-button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 12px;
-  background: #10233f;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-#message {
-  margin-top: 12px;
-  font-size: 14px;
-}
-
-a {
-  display: block;
-  text-align: center;
-  margin-top: 20px;
-  color: #10233f;
-}
-</style>
+<link rel="stylesheet" href="assets/css/login.css">
 </head>
 
 <body>
@@ -90,63 +28,7 @@ a {
   <a href="index.html">Back to Website</a>
 </div>
 
-<script type="module">
-import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-const supabase = createClient(
-  'https://rmcmyrxeeqmifuqilyli.supabase.co',
-  'sb_publishable_dpWNw7vljcsLJLVFTlOdcg_PgfP4_uw'
-);
-
-document.getElementById('loginForm').addEventListener(
-  'submit', async function(event) {
-    event.preventDefault();
-
-    const email = document.getElementById('email').value.trim();
-    const password = document.getElementById('password').value;
-    const message = document.getElementById('message');
-
-    message.textContent = 'Signing in...';
-
-    try {
-      const { data, error } =
-        await supabase.auth.signInWithPassword({
-          email, password
-        });
-
-      if (error) throw error;
-
-      const { data: roleData, error: roleError } =
-        await supabase
-          .from('user_roles')
-          .select('role')
-          .eq('user_id', data.user.id)
-          .single();
-
-      if (roleError || !roleData) {
-        await supabase.auth.signOut();
-        throw new Error('Admin access denied.');
-      }
-
-      if (!['owner', 'member'].includes(roleData.role)) {
-        await supabase.auth.signOut();
-        throw new Error('Unauthorized account.');
-      }
-
-      message.textContent = 'Login successful...';
-      window.location.href = 'admin.html';
-
-    } catch (error) {
-      message.textContent =
-        error.message === 'Admin access denied.' ||
-        error.message === 'Unauthorized account.'
-          ? error.message
-          : 'Login failed. Check email and password.';
-    }
-  }
-);
-</script>
+<script type="module" src="assets/js/login.js"></script>
 </body>
 </html>
 
