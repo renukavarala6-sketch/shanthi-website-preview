@@ -1,6 +1,6 @@
 # Shanthi Engineering Works Website
 
-Static website entry points are `index.html`, `product.html`, `login.html`, and `admin.html`. `product.html` loads the Supabase product selected by its `id` query parameter. Serve this folder through a local HTTP server or static hosting; module scripts may not work when opening the pages directly with `file://`.
+The main website is split across `index.html` (Home), `about.html` (About Us), `products.html` (Products and Applications), and `contact.html` (Contact and Enquiry). These pages share the same header and footer. `products.html` loads its catalog from Supabase, and `product.html` loads the selected product using its `id` query parameter. `login.html` and `admin.html` provide the existing admin entry points. Serve this folder through a local HTTP server or static hosting; module scripts may not work when opening the pages directly with `file://`.
 
 ## Project layout
 

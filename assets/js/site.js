@@ -165,12 +165,14 @@ const product = productList[index % productList.length];
 
 (function () {
   const section = document.getElementById("products");
+  if (!section) return;
+
   const showcase = section.querySelector(".product-heading-showcase");
   const intro = section.querySelector(".section-intro");
   const left = document.getElementById("headingProductLeft");
   const right = document.getElementById("headingProductRight");
 
-  if (!section || !showcase || !intro || !left || !right) return;
+  if (!showcase || !intro || !left || !right) return;
 
   const layout = document.createElement("div");
   layout.className = "product-feature-layout";
@@ -268,10 +270,8 @@ document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener("DOMContentLoaded", function () {
   const grid = document.getElementById("productGrid");
   const searchInput = document.getElementById("productSearch");
-
-  if (!grid) return;
-
-  let activeCategory = null;
+  let activeCategory =
+    new URLSearchParams(window.location.search).get("category");
 
   function applyProductFilters() {
     const cards = grid.querySelectorAll(".product-card");
@@ -303,6 +303,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     activeCategory = button.dataset.category;
 
+    if (!grid) {
+      window.location.href =
+        "products.html?category=" + encodeURIComponent(activeCategory);
+      return;
+    }
+
     if (searchInput) searchInput.value = "";
 
     applyProductFilters();
@@ -311,6 +317,8 @@ document.addEventListener("DOMContentLoaded", function () {
       behavior: "smooth"
     });
   });
+
+  if (!grid) return;
 
   if (searchInput) {
     searchInput.addEventListener("input", applyProductFilters);

@@ -38,7 +38,11 @@ function assetPath(path) {
 }
 
 function selectProductForEnquiry(productName) {
-  if (!enquiryProduct) return;
+  if (!enquiryProduct) {
+    window.location.href =
+      "contact.html?product=" + encodeURIComponent(productName) + "#enquiry";
+    return;
+  }
 
   let option = Array.from(enquiryProduct.options).find(function (item) {
     return item.value === productName;
