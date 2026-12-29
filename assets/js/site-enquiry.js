@@ -10,7 +10,7 @@ const enquiryForm = document.getElementById("enquiryForm");
 if (enquiryForm) {
   const requestedProduct =
     new URLSearchParams(window.location.search).get("product");
-  const enquiryProduct = document.querySelector(".enquiry-product-select");
+  const enquiryProduct = document.getElementById("enquiryProductSelect");
 
   if (requestedProduct && enquiryProduct) {
     let option = Array.from(enquiryProduct.options).find(function(item) {
@@ -26,64 +26,63 @@ if (enquiryForm) {
   }
 
 
+
 // MULTIPLE PRODUCT SELECTION START
-const productList = document.getElementById("productSelectionList");
+const productSelect = document.getElementById("enquiryProductSelect");
 const addProductButton = document.getElementById("addProductButton");
+const selectedProductsList = document.getElementById("selectedProductsList");
 
-const productOptions = `
-  <option value="">Select a Product</option>
-  <option value="100 kg Tonner Emergency Kit">100 kg Tonner Emergency Kit</option>
-  <option value="900 kg Tonner Emergency Kit">900 kg Tonner Emergency Kit</option>
-  <option value="Chlorine Leak Detector">Chlorine Leak Detector</option>
-  <option value="Safety Shower">Safety Shower</option>
-  <option value="100 kg Tonner Hood">100 kg Tonner Hood</option>
-  <option value="900 kg Tonner Hood">900 kg Tonner Hood</option>
-  <option value="Safety Breathing Apparatus (SCBA)">Safety Breathing Apparatus (SCBA)</option>
-  <option value="Glass Fronted FRP Cabinet for Breathing Apparatus">Glass Fronted FRP Cabinet for Breathing Apparatus</option>
-  <option value="Respiratory Mask">Respiratory Mask</option>
-  <option value="Wind Sock">Wind Sock</option>
-  <option value="PVC Apron">PVC Apron</option>
-  <option value="PVC Suit">PVC Suit</option>
-  <option value="Safety Gloves">Safety Gloves</option>
-  <option value="Safety Helmet">Safety Helmet</option>
-  <option value="Safety Goggles">Safety Goggles</option>
-  <option value="Safety Shoes">Safety Shoes</option>
-`;
+let selectedProductNames = [];
 
-if (productList && addProductButton) {
-  addProductButton.addEventListener("click", function() {
-    const row = document.createElement("div");
-    row.className = "product-selection-row";
-    row.style.display = "flex";
-    row.style.gap = "10px";
-    row.style.marginTop = "10px";
+function renderSelectedProducts() {
+  selectedProductsList.innerHTML = "";
 
-    const select = document.createElement("select");
-    select.className = "enquiry-product-select";
-    select.name = "Product[]";
-    select.required = true;
-    select.innerHTML = productOptions;
-    select.style.flex = "1";
-    select.style.minWidth = "0";
+  selectedProductNames.forEach((product, index) => {
+    const item = document.createElement("span");
 
-    const removeButton = document.createElement("button");
-    removeButton.type = "button";
-    removeButton.textContent = "×";
-    removeButton.setAttribute("aria-label", "Remove product");
-    removeButton.style.padding = "0 16px";
-    removeButton.style.cursor = "pointer";
-    removeButton.style.fontSize = "22px";
+    item.style.cssText =
+      "display:inline-flex;align-items:center;gap:8px;padding:7px 10px;background:#eaf1f8;border:1px solid #cbd8e6;border-radius:6px;font-size:13px;color:#142943;";
 
-    removeButton.addEventListener("click", function() {
-      row.remove();
+    const name = document.createElement("span");
+    name.textContent = product;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.style.cssText =
+      "border:0;background:transparent;color:#d22;font-size:18px;font-weight:bold;cursor:pointer;padding:0 2px;";
+
+    remove.addEventListener("click", () => {
+      selectedProductNames.splice(index, 1);
+      renderSelectedProducts();
     });
 
-    row.appendChild(select);
-    row.appendChild(removeButton);
-    productList.appendChild(row);
+    item.append(name, remove);
+    selectedProductsList.appendChild(item);
   });
 }
+if (productSelect && addProductButton && selectedProductsList) {
+addProductButton.addEventListener("click", () => {
+  const product = productSelect.value;
+
+  if (!product) {
+    alert("Please select a product.");
+    return;
+  }
+
+  if (selectedProductNames.includes(product)) {
+    alert("This product is already added.");
+    return;
+  }
+
+  selectedProductNames.push(product);
+  renderSelectedProducts();
+  productSelect.value = "";
+});
+}
 // MULTIPLE PRODUCT SELECTION END
+
+
 
 
   enquiryForm.addEventListener("submit", async function(event) {
@@ -94,13 +93,7 @@ if (productList && addProductButton) {
     );
 
     if (submitButton) submitButton.disabled = true;
-
-    const selectedProducts = Array.from(
-  enquiryForm.querySelectorAll(".enquiry-product-select")
-)
-.map(select => select.value.trim())
-.filter(Boolean);
-
+const selectedProducts = [...selectedProductNames];
 if (selectedProducts.length === 0) {
   alert("Please select at least one product.");
   if (submitButton) submitButton.disabled = false;
@@ -150,6 +143,8 @@ try {
 }
 
       enquiryForm.reset();
+selectedProductNames = [];
+renderSelectedProducts();
 
     } catch (error) {
       console.error("Supabase enquiry save error:", error);

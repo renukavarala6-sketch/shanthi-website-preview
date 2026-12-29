@@ -224,42 +224,49 @@
 
 
 
-      
-
-        
 <!-- MULTIPLE PRODUCT SELECTION START -->
 <div class="enquiry-field enquiry-full">
   <label>Select Product *</label>
 
-  <div id="productSelectionList">
-    <div class="product-selection-row">
-      <select class="enquiry-product-select" name="Product[]" required>
-        <option value="">Select a Product</option>
-        <option value="100 kg Tonner Emergency Kit">100 kg Tonner Emergency Kit</option>
-        <option value="900 kg Tonner Emergency Kit">900 kg Tonner Emergency Kit</option>
-        <option value="Chlorine Leak Detector">Chlorine Leak Detector</option>
-        <option value="Safety Shower">Safety Shower</option>
-        <option value="100 kg Tonner Hood">100 kg Tonner Hood</option>
-        <option value="900 kg Tonner Hood">900 kg Tonner Hood</option>
-        <option value="Safety Breathing Apparatus (SCBA)">Safety Breathing Apparatus (SCBA)</option>
-        <option value="Glass Fronted FRP Cabinet for Breathing Apparatus">Glass Fronted FRP Cabinet for Breathing Apparatus</option>
-        <option value="Respiratory Mask">Respiratory Mask</option>
-        <option value="Wind Sock">Wind Sock</option>
-        <option value="PVC Apron">PVC Apron</option>
-        <option value="PVC Suit">PVC Suit</option>
-        <option value="Safety Gloves">Safety Gloves</option>
-        <option value="Safety Helmet">Safety Helmet</option>
-        <option value="Safety Goggles">Safety Goggles</option>
-        <option value="Safety Shoes">Safety Shoes</option>
-      </select>
-    </div>
+  <div style="display:flex; gap:8px; align-items:center;">
+    <select id="enquiryProductSelect"
+      class="enquiry-product-select"
+      style="flex:1; min-width:0;">
+      <option value="">Select a Product</option>
+      <option value="100 kg Tonner Emergency Kit">100 kg Tonner Emergency Kit</option>
+      <option value="900 kg Tonner Emergency Kit">900 kg Tonner Emergency Kit</option>
+      <option value="Chlorine Leak Detector">Chlorine Leak Detector</option>
+      <option value="Safety Shower">Safety Shower</option>
+      <option value="100 kg Tonner Hood">100 kg Tonner Hood</option>
+      <option value="900 kg Tonner Hood">900 kg Tonner Hood</option>
+      <option value="Safety Breathing Apparatus (SCBA)">Safety Breathing Apparatus (SCBA)</option>
+      <option value="Glass Fronted FRP Cabinet for Breathing Apparatus">Glass Fronted FRP Cabinet for Breathing Apparatus</option>
+      <option value="Respiratory Mask">Respiratory Mask</option>
+      <option value="Wind Sock">Wind Sock</option>
+      <option value="PVC Apron">PVC Apron</option>
+      <option value="PVC Suit">PVC Suit</option>
+      <option value="Safety Gloves">Safety Gloves</option>
+      <option value="Safety Helmet">Safety Helmet</option>
+      <option value="Safety Goggles">Safety Goggles</option>
+      <option value="Safety Shoes">Safety Shoes</option>
+    </select>
+
+    <button type="button" id="addProductButton"
+      class="enquiry-submit"
+      style="width:auto; padding:12px 18px; white-space:nowrap;">
+      + Add
+    </button>
   </div>
 
-  <button type="button" id="addProductButton" class="enquiry-submit" style="margin-top:12px;">
-    + Add
-  </button>
+  <div id="selectedProductsList"
+    style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+  </div>
 </div>
 <!-- MULTIPLE PRODUCT SELECTION END -->
+
+      
+
+
 
         <div class="enquiry-field enquiry-full">
   <label for="enquiryMessage">Additional Requirements (Optional)</label>
