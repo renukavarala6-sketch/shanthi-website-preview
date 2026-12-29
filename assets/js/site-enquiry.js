@@ -10,7 +10,7 @@ const enquiryForm = document.getElementById("enquiryForm");
 if (enquiryForm) {
   const requestedProduct =
     new URLSearchParams(window.location.search).get("product");
-  const enquiryProduct = document.getElementById("enquiryProduct");
+  const enquiryProduct = document.querySelector(".enquiry-product-select");
 
   if (requestedProduct && enquiryProduct) {
     let option = Array.from(enquiryProduct.options).find(function(item) {
@@ -25,6 +25,67 @@ if (enquiryForm) {
     enquiryProduct.value = requestedProduct;
   }
 
+
+// MULTIPLE PRODUCT SELECTION START
+const productList = document.getElementById("productSelectionList");
+const addProductButton = document.getElementById("addProductButton");
+
+const productOptions = `
+  <option value="">Select a Product</option>
+  <option value="100 kg Tonner Emergency Kit">100 kg Tonner Emergency Kit</option>
+  <option value="900 kg Tonner Emergency Kit">900 kg Tonner Emergency Kit</option>
+  <option value="Chlorine Leak Detector">Chlorine Leak Detector</option>
+  <option value="Safety Shower">Safety Shower</option>
+  <option value="100 kg Tonner Hood">100 kg Tonner Hood</option>
+  <option value="900 kg Tonner Hood">900 kg Tonner Hood</option>
+  <option value="Safety Breathing Apparatus (SCBA)">Safety Breathing Apparatus (SCBA)</option>
+  <option value="Glass Fronted FRP Cabinet for Breathing Apparatus">Glass Fronted FRP Cabinet for Breathing Apparatus</option>
+  <option value="Respiratory Mask">Respiratory Mask</option>
+  <option value="Wind Sock">Wind Sock</option>
+  <option value="PVC Apron">PVC Apron</option>
+  <option value="PVC Suit">PVC Suit</option>
+  <option value="Safety Gloves">Safety Gloves</option>
+  <option value="Safety Helmet">Safety Helmet</option>
+  <option value="Safety Goggles">Safety Goggles</option>
+  <option value="Safety Shoes">Safety Shoes</option>
+`;
+
+if (productList && addProductButton) {
+  addProductButton.addEventListener("click", function() {
+    const row = document.createElement("div");
+    row.className = "product-selection-row";
+    row.style.display = "flex";
+    row.style.gap = "10px";
+    row.style.marginTop = "10px";
+
+    const select = document.createElement("select");
+    select.className = "enquiry-product-select";
+    select.name = "Product[]";
+    select.required = true;
+    select.innerHTML = productOptions;
+    select.style.flex = "1";
+    select.style.minWidth = "0";
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "×";
+    removeButton.setAttribute("aria-label", "Remove product");
+    removeButton.style.padding = "0 16px";
+    removeButton.style.cursor = "pointer";
+    removeButton.style.fontSize = "22px";
+
+    removeButton.addEventListener("click", function() {
+      row.remove();
+    });
+
+    row.appendChild(select);
+    row.appendChild(removeButton);
+    productList.appendChild(row);
+  });
+}
+// MULTIPLE PRODUCT SELECTION END
+
+
   enquiryForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
@@ -34,12 +95,25 @@ if (enquiryForm) {
 
     if (submitButton) submitButton.disabled = true;
 
+    const selectedProducts = Array.from(
+  enquiryForm.querySelectorAll(".enquiry-product-select")
+)
+.map(select => select.value.trim())
+.filter(Boolean);
+
+if (selectedProducts.length === 0) {
+  alert("Please select at least one product.");
+  if (submitButton) submitButton.disabled = false;
+  return;
+}
+
     const enquiry = {
       name: document.getElementById("enquiryName").value.trim(),
       company: document.getElementById("enquiryCompany").value.trim(),
       phone: "+91" + document.getElementById("enquiryPhone").value.trim(),
       email: document.getElementById("enquiryEmail").value.trim(),
-      product: document.getElementById("enquiryProduct").value.trim(),
+      
+  product: selectedProducts.join(", "),
       message: document.getElementById("enquiryMessage").value.trim()
     };
 
