@@ -106,11 +106,14 @@ function createProductCard(product) {
   return card;
 }
 
+/* APPROVED PRODUCTS ONLY - START */
 async function loadProducts() {
   const { data, error } = await window.supabase
     .from("products")
     .select("*")
+    .eq("status", "Approved")
     .order("created_at", { ascending: false });
+/* APPROVED PRODUCTS ONLY - END */
 
   if (error) {
     console.error("Products loading error:", error);
