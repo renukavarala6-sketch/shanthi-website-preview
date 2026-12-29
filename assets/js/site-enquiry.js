@@ -1,7 +1,6 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-import emailjs from "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm";
 
-const supabase = createClient(
+const supabase = window.supabase || createClient(
   "https://rmcmyrxeeqmifuqilyli.supabase.co",
   "sb_publishable_dpWNw7vljcsLJLVFTlOdcg_PgfP4_uw"
 );
@@ -9,6 +8,23 @@ const supabase = createClient(
 const enquiryForm = document.getElementById("enquiryForm");
 
 if (enquiryForm) {
+  const requestedProduct =
+    new URLSearchParams(window.location.search).get("product");
+  const enquiryProduct = document.getElementById("enquiryProduct");
+
+  if (requestedProduct && enquiryProduct) {
+    let option = Array.from(enquiryProduct.options).find(function(item) {
+      return item.value === requestedProduct;
+    });
+
+    if (!option) {
+      option = new Option(requestedProduct, requestedProduct);
+      enquiryProduct.add(option);
+    }
+
+    enquiryProduct.value = requestedProduct;
+  }
+
   enquiryForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
@@ -67,6 +83,126 @@ try {
 
     } finally {
       if (submitButton) submitButton.disabled = false;
+    }
+  });
+}
+
+const brochureLink = document.getElementById("viewBrochureLink");
+const brochureModal = document.getElementById("brochureEnquiryModal");
+const brochureForm = document.getElementById("brochureEnquiryForm");
+
+if (brochureLink && brochureModal && brochureForm) {
+  const brochureCloseButton = brochureModal.querySelector(
+    ".brochure-enquiry-close"
+  );
+  const brochureSubmitButton = brochureForm.querySelector(
+    'button[type="submit"]'
+  );
+  const brochureError = document.getElementById("brochureEnquiryError");
+  const brochureMobile = document.getElementById("brochureMobile");
+  const brochureUrl =
+    "https://rmcmyrxeeqmifuqilyli.supabase.co/storage/v1/object/public/company-brochures/Safety_Equipment_Details.pdf";
+
+  function closeBrochureModal() {
+    brochureModal.classList.remove("is-open");
+    brochureModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("brochure-dialog-open");
+    brochureLink.focus();
+  }
+
+  brochureLink.addEventListener("click", function(event) {
+    event.preventDefault();
+    brochureModal.classList.add("is-open");
+    brochureModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("brochure-dialog-open");
+    brochureError.textContent = "";
+    document.getElementById("brochureName").focus();
+  });
+
+  brochureCloseButton.addEventListener("click", closeBrochureModal);
+
+  brochureModal.addEventListener("click", function(event) {
+    if (
+      event.target === brochureModal &&
+      !brochureSubmitButton.disabled
+    ) {
+      closeBrochureModal();
+    }
+  });
+
+  brochureMobile.addEventListener("input", function() {
+    this.value = this.value.replace(/\D/g, "").slice(0, 10);
+  });
+
+  document.addEventListener("keydown", function(event) {
+    if (
+      event.key === "Escape" &&
+      brochureModal.classList.contains("is-open") &&
+      !brochureSubmitButton.disabled
+    ) {
+      closeBrochureModal();
+    }
+  });
+
+  brochureForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    brochureError.textContent = "";
+
+    [
+      document.getElementById("brochureName"),
+      document.getElementById("brochureCompany"),
+      document.getElementById("brochureEmail")
+    ].forEach(function(field) {
+      field.setCustomValidity(
+        field.value.trim() ? "" : "Please fill out this field."
+      );
+    });
+
+    if (!brochureForm.reportValidity()) return;
+
+    brochureSubmitButton.disabled = true;
+    brochureCloseButton.disabled = true;
+    brochureSubmitButton.textContent = "Submitting...";
+
+    const brochureTab = window.open("about:blank", "_blank");
+    if (brochureTab) brochureTab.document.title = "Opening brochure...";
+
+    const enquiry = {
+      name: document.getElementById("brochureName").value.trim(),
+      company: document.getElementById("brochureCompany").value.trim(),
+      phone: "+91" + brochureMobile.value.trim(),
+      email: document.getElementById("brochureEmail").value.trim(),
+      product: "Company Brochure",
+      message: "Requested company brochure."
+    };
+
+    try {
+      const { error } = await supabase
+        .from("enquiries")
+        .insert({
+          ...enquiry,
+          status: "New"
+        });
+
+      if (error) throw error;
+
+      if (brochureTab) {
+        brochureTab.location.href = brochureUrl;
+      } else {
+        window.open(brochureUrl, "_blank", "noopener,noreferrer");
+      }
+
+      brochureForm.reset();
+      closeBrochureModal();
+    } catch (error) {
+      if (brochureTab) brochureTab.close();
+      console.error("Supabase brochure enquiry save error:", error);
+      brochureError.textContent =
+        "Your enquiry could not be saved. Please try again.";
+    } finally {
+      brochureSubmitButton.disabled = false;
+      brochureCloseButton.disabled = false;
+      brochureSubmitButton.textContent = "Submit & View Brochure";
     }
   });
 }

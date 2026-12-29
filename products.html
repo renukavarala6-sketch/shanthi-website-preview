@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Products | Shanthi Engineering Works and Consultants.">
+  <title>Products | Shanthi Engineering Works</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+<header>
+     <div class="brand">
+      <img src="assets/images/shanthi-logo.webp"
+           alt="Shanthi Engineering Works Logo">
+      <h2>Shanthi Engineering Works and Consultants</h2>
+    </div>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <div class="products-nav-item">
+    <a href="products.html">Products</a>
+    <!-- PRODUCT CATEGORY DROPDOWN START -->
+<div class="products-dropdown">
+  <button type="button" data-category="all">All Products</button>
+  <button type="button" data-category="chlorine">Chlorine Safety</button>
+  <button type="button" data-category="personal">Personal Safety</button>
+  <button type="button" data-category="emergency">Emergency Equipment</button>
+</div>
+<!-- PRODUCT CATEGORY DROPDOWN END -->
+      </div>
+    <a href="applications.html">Applications</a>
+
+<a
+  href="#brochureEnquiryModal"
+  id="viewBrochureLink"
+  aria-haspopup="dialog"
+>
+  View Brochure
+</a>
+
+<a href="contact.html">Contact</a>
+    <a href="contact.html#enquiry">Enquiry</a>
+    <a href="login.html">Admin Login</a>
+  </nav>
+</header>
+<main id="mainContent">
+<section id="products">
+    
+<!-- NEW PRODUCT HEADING SLIDESHOW START -->
+<div class="product-heading-showcase">
+  <img id="headingProductLeft" src="assets/images/product-01.png" alt="Product preview">
+  <h2 class="section-title">OUR PRODUCTS</h2>
+  <img id="headingProductRight" src="assets/images/product-02.png" alt="Product preview">
+</div>
+<!-- NEW PRODUCT HEADING SLIDESHOW END -->
+<!-- Original heading remains below -->
+
+    <!-- PRODUCT SEARCH BOX START -->
+<div class="product-search-wrap" id="productSearchWrap">
+  <input
+    type="search"
+    id="productSearch"
+    placeholder="Search products..."
+    aria-label="Search products">
+</div>
+<!-- PRODUCT SEARCH BOX END -->
+    <!-- PRODUCT CATALOG INTRO COPY START -->
+    <p class="section-intro">
+      Browse our product range, review available product information, or send an enquiry
+      about the product that meets your requirements.
+    </p>
+    <!-- PRODUCT CATALOG INTRO COPY END -->
+<!-- NEW PRODUCT IMAGES BOTTOM POSITION START -->
+<div id="productImagesBottom"></div>
+<!-- NEW PRODUCT IMAGES BOTTOM POSITION END -->
+    
+   <!-- NEW PRODUCT SCROLL ARROWS START -->
+<div class="product-scroll-controls">
+  <button type="button" id="productScrollLeft" aria-label="Scroll products left">❮</button>
+  <button type="button" id="productScrollRight" aria-label="Scroll products right">❯</button>
+</div>
+<!-- NEW PRODUCT SCROLL ARROWS END -->
+<div id="productGrid" class="product-grid"></div>
+
+<!-- NEW PRODUCT HYBRID DESIGN START -->
+<button type="button" id="viewAllProductsBtn">
+  View All Products
+</button>
+<!-- NEW PRODUCT HYBRID DESIGN END -->
+    <p id="productError" class="empty-message" hidden>
+      Product images could not be loaded. Please check the image filenames
+      in your GitHub repository.
+    </p>
+  </section>
+
+</main>
+
+
+<footer class="main-footer">
+
+  <div class="footer-container">
+
+   <!-- Services -->
+<div class="footer-column">
+  <h3>Services We Provide</h3>
+  <a href="products.html">Industrial Safety Equipment</a>
+  <a href="products.html">Safety Services</a>
+  <a href="products.html">Chlorine Emergency Kits</a>
+  <a href="products.html">Industrial Gas Monitoring Systems</a>
+</div>
+
+<!-- Services & Categories -->
+<div class="footer-column">
+  <h3>Services We Provide</h3>
+
+  <h4>Industrial Safety</h4>
+  <a href="products.html">Safety Equipment</a>
+  <a href="products.html">Safety Shower</a>
+  <a href="products.html">Breathing Apparatus</a>
+
+  <h4>Chlorine Safety</h4>
+  <a href="products.html">Chlorine Emergency Kits</a>
+  <a href="products.html">Chlorine Handling Equipment</a>
+
+  <h4>Gas Detection</h4>
+  <a href="products.html">Industrial Gas Monitoring Systems</a>
+  <a href="products.html">Chlorine Leak Detectors</a>
+</div>
+
+    
+    <!-- Quick Links -->
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="products.html">Products</a>
+      <a href="applications.html">Applications</a>
+      <a href="contact.html#enquiry">Enquiry</a>
+    </div>
+
+   
+<!-- Contact Us START -->
+<div class="footer-column">
+  <h3>Contact Us</h3>
+
+  <p>
+    <strong>Email:</strong><br>
+    <a href="mailto:info@cindrellaindustries.in">
+      info@cindrellaindustries.in
+    </a>
+  </p>
+
+  <p>
+    <strong>Address:</strong>
+    <br>
+    <a
+      href="https://www.google.com/maps/search/?api=1&amp;query=Marks%20Ashoka%20Elegance%2C%20Hyderabad%2C%20Telangana"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Marks Ashoka Elegance, Hyderabad, Telangana<br>
+      📍 View on Google Maps
+    </a>
+  </p>
+</div>
+<!-- Contact Us END -->
+
+<div class="footer-column">
+    <h3>Connect With Us</h3>
+
+    <div class="footer-social-icons">
+        <a href="#" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="#" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="#" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+</div>
+   
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Shanthi Engineering Works and Consultants.
+    All rights reserved.
+  </div>
+
+</footer>
+<div id="imageLightbox" class="image-lightbox" aria-hidden="true">
+  <button type="button" class="lightbox-close" aria-label="Close image">×</button>
+  <button type="button" class="lightbox-prev" aria-label="Previous image">❮</button>
+  <img id="lightboxImage" alt="Product image">
+  <button type="button" class="lightbox-next" aria-label="Next image">❯</button>
+</div>
+<script src="assets/js/site.js"></script>
+<script type="module" src="assets/js/site-products.js"></script>
+<script type="module" src="assets/js/site-enquiry.js"></script>
+<div
+  id="brochureEnquiryModal"
+  class="brochure-enquiry-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="brochureEnquiryTitle"
+  aria-hidden="true"
+>
+  <div class="brochure-enquiry-dialog">
+    <button
+      type="button"
+      class="brochure-enquiry-close"
+      aria-label="Close brochure enquiry"
+    >&times;</button>
+    <h2 id="brochureEnquiryTitle">View Our Brochure</h2>
+    <p>Please share your details to view the brochure.</p>
+
+    <form id="brochureEnquiryForm">
+      <label for="brochureName">Name</label>
+      <input
+        id="brochureName"
+        name="name"
+        type="text"
+        autocomplete="name"
+        required
+      >
+
+      <label for="brochureCompany">Company Name</label>
+      <input
+        id="brochureCompany"
+        name="company"
+        type="text"
+        autocomplete="organization"
+        required
+      >
+
+      <label for="brochureMobile">Mobile Number</label>
+      <div class="brochure-mobile-input">
+        <span aria-hidden="true">+91</span>
+        <input
+          id="brochureMobile"
+          name="mobile"
+          type="tel"
+          inputmode="numeric"
+          autocomplete="tel-national"
+          maxlength="10"
+          pattern="[0-9]{10}"
+          aria-describedby="brochureEnquiryError"
+          required
+        >
+      </div>
+
+      <label for="brochureEmail">Email Address</label>
+      <input
+        id="brochureEmail"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+      >
+
+      <p
+        id="brochureEnquiryError"
+        class="brochure-enquiry-error"
+        role="alert"
+        aria-live="polite"
+      ></p>
+      <button type="submit" class="brochure-enquiry-submit">
+        Submit &amp; View Brochure
+      </button>
+    </form>
+  </div>
+</div>
+<!-- FLOATING WHATSAPP BUTTON START -->
+<a
+  href="https://wa.me/919063133521"
+  class="floating-whatsapp"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with us on WhatsApp"
+  title="Chat with us on WhatsApp"
+>
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+<!-- FLOATING WHATSAPP BUTTON END -->
+</body>
+</html>

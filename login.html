@@ -4,6 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Admin login for Shanthi Engineering Works and Consultants.">
+<meta name="robots" content="noindex, nofollow">
 <title>Admin Login</title>
 
 <link rel="stylesheet" href="assets/css/login.css">
@@ -15,11 +17,13 @@
   <p>Shanthi Engineering Works and Consultants</p>
 
   <form id="loginForm">
+    <label for="email">Email Address</label>
     <input type="email" id="email"
-      placeholder="Email Address" required>
+      placeholder="Email Address" autocomplete="username" required>
 
+    <label for="password">Password</label>
     <input type="password" id="password"
-      placeholder="Password" required>
+      placeholder="Password" autocomplete="current-password" required>
 
     <button type="submit">Login</button>
   </form>
