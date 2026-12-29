@@ -7479,18 +7479,120 @@ header nav {
 
 
 
+/* OUR CLIENTS - SEAMLESS CONTINUOUS SCROLL */
+
+.our-clients-section .clients-marquee {
+    width: 100%;
+    overflow: hidden;
+}
+
+.our-clients-section .clients-track {
+    display: flex;
+    width: max-content;
+    gap: 0 !important;
+    animation: clientsScroll 18s linear infinite;
+    will-change: transform;
+}
+
+.our-clients-section .clients-group {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 65px;
+    padding-right: 65px;
+    box-sizing: border-box;
+}
+
+.our-clients-section .client-logo {
+    width: 180px;
+    height: 120px;
+    flex: 0 0 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.our-clients-section .client-logo img {
+    width: 145px;
+    height: 100px;
+    max-width: 145px;
+    max-height: 100px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    transform: none !important;
+}
+
+/* Indian Railways visual size adjustment */
+.our-clients-section .client-logo img[alt="Indian Railways"] {
+    transform: scale(0.82) !important;
+}
+
+.our-clients-section .clients-marquee:hover .clients-track {
+    animation-play-state: paused;
+}
+
+@keyframes clientsScroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
 
 
 
+/* OUR CLIENTS - FINAL CONTINUOUS CAROUSEL FIX */
+.our-clients-section .clients-marquee {
+    width: 100%;
+    overflow: hidden;
+}
 
+.our-clients-section .clients-track {
+    display: flex !important;
+    width: max-content !important;
+    gap: 0 !important;
+    animation: clientsScroll 22s linear infinite !important;
+    will-change: transform;
+}
 
+.our-clients-section .clients-group {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center;
+    gap: 55px !important;
+    padding-right: 55px !important;
+}
 
+.our-clients-section .client-logo {
+    width: 180px !important;
+    height: 120px !important;
+    flex: 0 0 180px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-  
+.our-clients-section .client-logo img {
+    width: 145px !important;
+    height: 100px !important;
+    max-width: 145px !important;
+    max-height: 100px !important;
+    object-fit: contain !important;
+    object-position: center;
+    transform: none !important;
+}
 
+@keyframes clientsScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
 
-
-
+.our-clients-section .clients-marquee:hover .clients-track {
+    animation-play-state: paused !important;
+}
 
 
   

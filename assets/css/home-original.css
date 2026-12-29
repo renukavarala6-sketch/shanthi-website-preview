@@ -6597,56 +6597,60 @@ header nav {
   }
 }
 
-/* CONTINUOUS CLIENT LOGO SCROLL START */
 
-.clients-marquee {
-  width: 100%;
-  overflow: hidden;
+
+/* OUR CLIENTS - FINAL FIX */
+
+.our-clients-section .clients-marquee {
+    width: 100%;
+    overflow: hidden;
 }
 
-.clients-track {
-  display: flex;
-  width: max-content;
-  animation: clientsScroll 18s linear infinite;
-  will-change: transform;
+.our-clients-section .clients-track {
+    display: flex;
+    width: max-content;
+    animation: clientsScroll 25s linear infinite;
+    will-change: transform;
 }
 
-.clients-group {
-  display: flex;
-  flex-shrink: 0;
-  gap: 65px;
-  padding-right: 65px;
+.our-clients-section .clients-group {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 65px;
+    padding-right: 65px;
 }
 
-.client-logo {
-  width: 180px;
-  height: 110px;
-  flex: 0 0 180px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.our-clients-section .client-logo {
+    width: 180px;
+    height: 120px;
+    flex: 0 0 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.client-logo img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+.our-clients-section .client-logo img {
+    width: 145px;
+    height: 100px;
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+}
+
+.our-clients-section .client-logo img[alt="Indian Railways"] {
+    width: 125px;
+    height: 90px;
 }
 
 @keyframes clientsScroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
 }
 
-.clients-marquee:hover .clients-track {
-  animation-play-state: paused;
+.our-clients-section .clients-marquee:hover .clients-track {
+    animation-play-state: paused;
 }
-
-
 
 
 
