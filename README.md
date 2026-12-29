@@ -8,6 +8,6 @@ The main website is split across `index.html` (Home), `about.html` (About Us), `
 - `assets/js/` ? site, product/enquiry modules, login, and admin scripts.
 - `assets/images/` ? local website images.
 - `assets/documents/` ? local documents.
-- Font Awesome and Supabase/EmailJS libraries are loaded from their existing CDNs.
+- Font Awesome and Supabase libraries are loaded from their existing CDNs.
 
 The preview snapshot and update ZIP are retained separately and are not used by the root pages.

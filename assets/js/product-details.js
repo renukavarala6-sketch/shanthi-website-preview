@@ -1,10 +1,11 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 // SUPABASE PRODUCT DETAILS VIEW START
-const supabase = createClient(
+const supabase = window.supabase || createClient(
   "https://rmcmyrxeeqmifuqilyli.supabase.co",
   "sb_publishable_dpWNw7vljcsLJLVFTlOdcg_PgfP4_uw"
 );
+window.supabase = supabase;
 
 const errorMessage = document.getElementById("productDetailsError");
 const detailsView = document.getElementById("productDetails");
@@ -22,14 +23,42 @@ imageNavigation.setAttribute("role", "group");
 imageNavigation.setAttribute("aria-label", "Product image navigation");
 imageNavigation.hidden = true;
 
+const previousImageButton = document.createElement("button");
+previousImageButton.type = "button";
+previousImageButton.textContent = "‹";
+previousImageButton.setAttribute("aria-label", "Previous product image");
+previousImageButton.disabled = true;
+
 const nextImageButton = document.createElement("button");
 nextImageButton.type = "button";
-nextImageButton.textContent = ">";
+nextImageButton.textContent = "›";
 nextImageButton.setAttribute("aria-label", "Next product image");
 nextImageButton.disabled = true;
 
-imageNavigation.append(nextImageButton);
-imageViewport.append(imageNavigation);
+imageNavigation.append(previousImageButton, nextImageButton);
+
+const imageZoomControls = document.createElement("div");
+imageZoomControls.className = "product-image-zoom-controls";
+imageZoomControls.setAttribute("role", "group");
+imageZoomControls.setAttribute("aria-label", "Product image zoom controls");
+
+const zoomInButton = document.createElement("button");
+zoomInButton.type = "button";
+zoomInButton.textContent = "+";
+zoomInButton.setAttribute("aria-label", "Zoom in");
+
+const zoomOutButton = document.createElement("button");
+zoomOutButton.type = "button";
+zoomOutButton.textContent = "−";
+zoomOutButton.setAttribute("aria-label", "Zoom out");
+
+const resetZoomButton = document.createElement("button");
+resetZoomButton.type = "button";
+resetZoomButton.textContent = "Reset";
+resetZoomButton.setAttribute("aria-label", "Reset image zoom");
+
+imageZoomControls.append(zoomInButton, zoomOutButton, resetZoomButton);
+imageViewport.append(imageNavigation, imageZoomControls);
 // PRODUCT IMAGE ARROW NAVIGATION END
 
 let productImages = [];
@@ -49,9 +78,22 @@ function showError(message) {
   errorMessage.hidden = false;
 }
 
+const PRODUCT_IMAGE_FALLBACKS = new Map([
+  [
+    "https://raw.githubusercontent.com/renukavarala6-sketch/shanthi-website-preview/main/chlorin%20leak%20detector%201.jpeg",
+    "assets/images/chlorin%20leak%20detector%20%201.jpeg"
+  ],
+  [
+    "https://raw.githubusercontent.com/renukavarala6-sketch/shanthi-website-preview/main/chlorin%20leak%20detector%202.jpeg",
+    "assets/images/chlorin%20leak%20detector%20%202.jpeg"
+  ]
+]);
+
 function assetPath(path) {
   try {
-    return new URL(path.trim(), document.baseURI).href;
+    const source = path.trim();
+    const fallback = PRODUCT_IMAGE_FALLBACKS.get(source) || source;
+    return new URL(fallback, document.baseURI).href;
   } catch (error) {
     console.error("Invalid product image URL:", error);
     return "";
@@ -109,6 +151,9 @@ function applyImageTransform() {
     "translate3d(calc(-50% + " + panX + "px), calc(-50% + " +
     panY + "px), 0) scale(" + zoom + ")";
   imageViewport.classList.toggle("is-zoomed", zoom > 1);
+  zoomInButton.disabled = zoom >= MAX_ZOOM;
+  zoomOutButton.disabled = zoom <= 1;
+  resetZoomButton.disabled = zoom <= 1;
 }
 
 function setZoom(nextZoom, focusX, focusY) {
@@ -149,6 +194,12 @@ function showProductImage(index) {
     return;
   }
 
+  imageThumbnails.querySelectorAll("button").forEach(function (button, index) {
+    const isCurrent = index === currentImageIndex;
+    button.classList.toggle("is-current", isCurrent);
+    button.setAttribute("aria-pressed", String(isCurrent));
+  });
+
   mainImage.hidden = false;
   mainImage.alt =
     document.getElementById("productDetailsName").textContent +
@@ -163,6 +214,7 @@ function renderImageGallery(images) {
   imageThumbnails.replaceChildren();
   imageThumbnails.hidden = true;
   imageNavigation.hidden = images.length <= 1;
+  previousImageButton.disabled = images.length <= 1;
   nextImageButton.disabled = images.length <= 1;
 
   if (!images.length) {
@@ -170,6 +222,30 @@ function renderImageGallery(images) {
     imageStatus.textContent = "Product images are not available.";
     return;
   }
+
+  imageThumbnails.hidden = images.length <= 1;
+  images.forEach(function (source, index) {
+    const thumbnailButton = document.createElement("button");
+    thumbnailButton.type = "button";
+    thumbnailButton.className = "product-image-thumbnail";
+    thumbnailButton.setAttribute(
+      "aria-label",
+      "Show product image " + (index + 1)
+    );
+    thumbnailButton.setAttribute("aria-pressed", "false");
+
+    const thumbnailImage = document.createElement("img");
+    thumbnailImage.src = assetPath(source);
+    thumbnailImage.alt = "";
+    thumbnailImage.loading = "lazy";
+    thumbnailImage.decoding = "async";
+
+    thumbnailButton.appendChild(thumbnailImage);
+    thumbnailButton.addEventListener("click", function () {
+      showProductImage(index);
+    });
+    imageThumbnails.appendChild(thumbnailButton);
+  });
 
   showProductImage(0);
 }
@@ -192,6 +268,16 @@ function setupImageViewer() {
       event.clientY - rect.top
     );
   }, { passive: false });
+
+  zoomInButton.addEventListener("click", function () {
+    setZoom(zoom * 1.25);
+  });
+
+  zoomOutButton.addEventListener("click", function () {
+    setZoom(zoom / 1.25);
+  });
+
+  resetZoomButton.addEventListener("click", resetImageView);
 
   imageViewport.addEventListener("pointerdown", function (event) {
     if (zoom <= 1 || (event.pointerType === "mouse" && event.button !== 0)) {
@@ -232,6 +318,12 @@ function setupImageViewer() {
   imageNavigation.addEventListener("pointerdown", function (event) {
     event.stopPropagation();
   });
+  imageZoomControls.addEventListener("pointerdown", function (event) {
+    event.stopPropagation();
+  });
+  previousImageButton.addEventListener("click", function () {
+    showProductImage(currentImageIndex - 1);
+  });
   nextImageButton.addEventListener("click", function () {
     showProductImage(currentImageIndex + 1);
   });
@@ -251,13 +343,27 @@ function renderProduct(product) {
   document.getElementById("productDetailsDescription").textContent =
     product.description || "Description is not available.";
 
-  const specificationsHeading = document.getElementById(
-    "productSpecificationsHeading"
+  const specificationsContainer = document.getElementById(
+    "productDetailsSpecifications"
   );
-  if (specificationsHeading) {
-    const specificationsSection = specificationsHeading.closest("section");
-    if (specificationsSection) specificationsSection.remove();
-  }
+  const specifications = Array.isArray(product.specifications)
+    ? product.specifications
+    : typeof product.specifications === "string"
+      ? product.specifications.split(/\r?\n/)
+      : [];
+  const displayedSpecifications = specifications
+    .map(item => String(item).trim())
+    .filter(Boolean);
+
+  specificationsContainer.replaceChildren();
+  (displayedSpecifications.length
+    ? displayedSpecifications
+    : ["Contact us for technical specifications"]
+  ).forEach(function (item) {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = item;
+    specificationsContainer.appendChild(paragraph);
+  });
 
   const images = getProductImages(product);
   renderImageGallery(images);

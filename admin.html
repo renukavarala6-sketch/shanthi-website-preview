@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Admin access for managing Shanthi Engineering Works products and website enquiries.">
+<meta name="robots" content="noindex, nofollow">
 <title>Admin - Product Management</title>
 
 <link rel="stylesheet" href="assets/css/admin.css">
@@ -14,8 +16,10 @@
 
   <h2>Admin Login</h2>
 
-  <input id="email" type="email" placeholder="Admin Email" required>
-  <input id="password" type="password" placeholder="Password" required>
+  <label for="email">Admin Email</label>
+  <input id="email" type="email" placeholder="Admin Email" autocomplete="username" required>
+  <label for="password">Password</label>
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
 
   <button id="loginBtn" type="button">Login</button>
 
@@ -36,7 +40,7 @@
 
       <form id="productForm">
 
-        <label>Product Name</label>
+        <label for="name">Product Name</label>
         <input
           id="name"
           type="text"
@@ -44,7 +48,7 @@
           required
         >
 
-        <label>Main Product Image</label>
+        <label for="image">Main Product Image</label>
         <input
           id="image"
           type="url"
@@ -52,7 +56,7 @@
           required
         >
 
-        <label>Extra Product Images</label>
+        <label for="extraImages">Extra Product Images</label>
         <textarea
           id="extraImages"
           placeholder="Paste extra image URLs here. One URL per line."
@@ -66,27 +70,27 @@
           <img id="preview" alt="Product image preview">
 
           <div class="gallery-controls">
-            <button type="button" id="prevBtn">❮</button>
+            <button type="button" id="prevBtn" aria-label="Previous product image">❮</button>
             <span id="imageCounter">0 / 0</span>
-            <button type="button" id="nextBtn">❯</button>
+            <button type="button" id="nextBtn" aria-label="Next product image">❯</button>
           </div>
         </div>
 
-        <label>Model Number</label>
+        <label for="model">Model Number</label>
         <input
           id="model"
           type="text"
           placeholder="Enter Model Number"
         >
 
-        <label>Product Description</label>
+        <label for="description">Product Description</label>
         <textarea
           id="description"
           placeholder="Enter Product Description"
           required
         ></textarea>
 
-        <label>Product Specifications</label>
+        <label for="specifications">Product Specifications</label>
         <textarea
           id="specifications"
           placeholder="Enter Product Specifications. One specification per line."
