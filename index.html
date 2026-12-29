@@ -1,40 +1,33 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Home | Shanthi Engineering Works and Consultants.">
-  <title>Home | Shanthi Engineering Works</title>
-  <link rel="stylesheet" href="assets/css/site.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHANTHI ENGINEERING WORKS AND CONSULTANTS</title>
+
+<link rel="stylesheet" href="assets/css/home-original.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
-<header>
+
+  <header>
      <div class="brand">
       <img src="assets/images/SEW_Logo.jpg-removebg-preview%20(1).png"
            alt="Shanthi Engineering Works Logo">
       <h2>Shanthi Engineering Works and Consultants</h2>
     </div>
   <nav aria-label="Main navigation">
-    <a href="index.html">Home</a>
+    <a href="index.html" aria-current="page">Home</a>
     <a href="about.html">About</a>
-    <div class="products-nav-item">
     <a href="products.html">Products</a>
-    <!-- PRODUCT CATEGORY DROPDOWN START -->
-<div class="products-dropdown">
-  <button type="button" data-category="all">All Products</button>
-  <button type="button" data-category="chlorine">Chlorine Safety</button>
-  <button type="button" data-category="personal">Personal Safety</button>
-  <button type="button" data-category="emergency">Emergency Equipment</button>
-</div>
-<!-- PRODUCT CATEGORY DROPDOWN END -->
-      </div>
-    <a href="products.html#applications">Applications</a>
+    <a href="applications.html">Applications</a>
 
 <a
-  href="#brochureEnquiryModal"
-  id="viewBrochureLink"
-  aria-haspopup="dialog"
+  href="https://rmcmyrxeeqmifuqilyli.supabase.co/storage/v1/object/public/company-brochures/Safety_Equipment_Details.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
 >
   View Brochure
 </a>
@@ -44,8 +37,10 @@
     <a href="login.html">Admin Login</a>
   </nav>
 </header>
+
 <main id="mainContent">
-<section class="hero" id="home">
+ 
+  <section class="hero" id="home">
     <h1>INDUSTRIAL SAFETY &amp;<br>WATER TREATMENT EQUIPMENT</h1>
     <p>
       Reliable industrial equipment and water treatment solutions
@@ -75,6 +70,7 @@
     </div>
   </section>
 
+
 <!-- OUR CLIENTS SECTION START -->
 <section id="our-clients" class="our-clients-section">
 
@@ -83,53 +79,67 @@
     <p>Trusted by leading organizations</p>
   </div>
 
+  <!-- CONTINUOUS CLIENT SCROLL START -->
   <div class="clients-marquee">
-    <!-- CONTINUOUS CLIENT SCROLL START -->
-<div class="clients-marquee">
-  <div class="clients-track">
+    <div class="clients-track">
 
-    <!-- FIRST SET -->
-    <div class="clients-group">
-      <div class="client-logo">
-        <img src="assets/images/BWSSB_Logo.png" alt="BWSSB">
+      <!-- FIRST SET -->
+      <div class="clients-group">
+        <div class="client-logo">
+          <img src="assets/images/BWSSB_Logo.png" alt="BWSSB">
+        </div>
+        <div class="client-logo">
+          <img src="assets/images/HMWSSB_Logo-removebg-preview.png" alt="HMWSSB">
+        </div>
+        <div class="client-logo">
+          <img src="assets/images/Indian_Railways.png" alt="Indian Railways">
+        </div>
+        <div class="client-logo">
+          <img src="assets/images/Uttarakhand_logo-removebg-preview (1).png" alt="Uttarakhand">
+        </div>
+        <div class="client-logo">
+          <img src="assets/images/infra clients logo.jpg" alt="Infra Clients">
+        </div>
       </div>
-      <div class="client-logo">
-        <img src="assets/images/HMWSSB_Logo-removebg-preview.png" alt="HMWSSB">
+
+      <!-- DUPLICATE SET FOR SEAMLESS SCROLL -->
+      <div class="clients-group" aria-hidden="true">
+        <div class="client-logo">
+          <img src="assets/images/BWSSB_Logo.png" alt="">
+        </div>
+        <div class="client-logo">
+          <img src="assets/images/HMWSSB_Logo-removebg-preview.png" alt="">
+        </div>
+        <div class="client-logo">
+          <img src="assets/images/Indian_Railways.png" alt="">
+        </div>
+        <div class="client-logo">
+          <img src="assets/images/Uttarakhand_logo-removebg-preview (1).png" alt="">
+        </div>
+        <div class="client-logo">
+          <img src="assets/images/infra clients logo.jpg" alt="">
+        </div>
       </div>
-      <div class="client-logo">
-        <img src="assets/images/Indian_Railways.png" alt="Indian Railways">
-      </div>
-      <div class="client-logo">
-        <img src="assets/images/Uttarakhand_logo-removebg-preview (1).png" alt="Uttarakhand">
-      </div>
+
     </div>
-
-    <!-- DUPLICATE SET -->
-    <div class="clients-group" aria-hidden="true">
-      <div class="client-logo">
-        <img src="assets/images/BWSSB_Logo.png" alt="">
-      </div>
-      <div class="client-logo">
-        <img src="assets/images/HMWSSB_Logo-removebg-preview.png" alt="">
-      </div>
-      <div class="client-logo">
-        <img src="assets/images/Indian_Railways.png" alt="">
-      </div>
-      <div class="client-logo">
-        <img src="assets/images/Uttarakhand_logo-removebg-preview (1).png" alt="">
-      </div>
-    </div>
-
   </div>
-</div>
-<!-- CONTINUOUS CLIENT SCROLL END -->
-  </div>
+  <!-- CONTINUOUS CLIENT SCROLL END -->
+
 </section>
 <!-- OUR CLIENTS SECTION END -->
+
+
+
+
+
+  
+
+
 </main>
 
 
-<footer class="main-footer">
+
+  <footer class="main-footer">
 
   <div class="footer-container">
 
@@ -167,7 +177,7 @@
       <a href="index.html">Home</a>
       <a href="about.html">About Us</a>
       <a href="products.html">Products</a>
-      <a href="products.html#applications">Applications</a>
+      <a href="applications.html">Applications</a>
       <a href="contact.html#enquiry">Enquiry</a>
     </div>
 
@@ -185,15 +195,17 @@
 
   <p>
     <strong>Address:</strong>
+    H.NO. 6-3-1186/5/A501, Teachers Colony,
+    Green Lands, Begumpet, Hyderabad,
+    Telangana - 500016
     <br>
-    <a
-      href="https://www.google.com/maps/search/?api=1&amp;query=Marks%20Ashoka%20Elegance%2C%20Hyderabad%2C%20Telangana"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Marks Ashoka Elegance, Hyderabad, Telangana<br>
-      📍 View on Google Maps
-    </a>
+   <a
+  href="https://maps.app.goo.gl/uAXTAqF5fZF54ghU8?g_st=aw"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  📍 View on Google Maps
+</a>
   </p>
 </div>
 <!-- Contact Us END -->
@@ -229,80 +241,6 @@
 
 <script src="assets/js/site.js"></script>
 
-<script type="module" src="assets/js/site-enquiry.js"></script>
-<div
-  id="brochureEnquiryModal"
-  class="brochure-enquiry-overlay"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="brochureEnquiryTitle"
-  aria-hidden="true"
->
-  <div class="brochure-enquiry-dialog">
-    <button
-      type="button"
-      class="brochure-enquiry-close"
-      aria-label="Close brochure enquiry"
-    >&times;</button>
-    <h2 id="brochureEnquiryTitle">View Our Brochure</h2>
-    <p>Please share your details to view the brochure.</p>
-
-    <form id="brochureEnquiryForm">
-      <label for="brochureName">Name</label>
-      <input
-        id="brochureName"
-        name="name"
-        type="text"
-        autocomplete="name"
-        required
-      >
-
-      <label for="brochureCompany">Company Name</label>
-      <input
-        id="brochureCompany"
-        name="company"
-        type="text"
-        autocomplete="organization"
-        required
-      >
-
-      <label for="brochureMobile">Mobile Number</label>
-      <div class="brochure-mobile-input">
-        <span aria-hidden="true">+91</span>
-        <input
-          id="brochureMobile"
-          name="mobile"
-          type="tel"
-          inputmode="numeric"
-          autocomplete="tel-national"
-          maxlength="10"
-          pattern="[0-9]{10}"
-          aria-describedby="brochureEnquiryError"
-          required
-        >
-      </div>
-
-      <label for="brochureEmail">Email Address</label>
-      <input
-        id="brochureEmail"
-        name="email"
-        type="email"
-        autocomplete="email"
-        required
-      >
-
-      <p
-        id="brochureEnquiryError"
-        class="brochure-enquiry-error"
-        role="alert"
-        aria-live="polite"
-      ></p>
-      <button type="submit" class="brochure-enquiry-submit">
-        Submit &amp; View Brochure
-      </button>
-    </form>
-  </div>
-</div>
 <!-- FLOATING WHATSAPP BUTTON START -->
 <a
   href="https://wa.me/919063133521"
@@ -315,5 +253,6 @@
   <i class="fa-brands fa-whatsapp"></i>
 </a>
 <!-- FLOATING WHATSAPP BUTTON END -->
+
 </body>
 </html>
