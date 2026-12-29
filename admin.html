@@ -265,6 +265,11 @@ label {
       <span id="imageCounter">0 / 0</span>
       <button type="button" id="nextBtn">❯</button>
     </div>
+
+    <button type="button" id="removePhotoBtn"
+  class="delete-btn" style="display:none;">
+  Remove This Photo
+</button>
   </div>
 
   <label>Model Number</label>
@@ -547,6 +552,7 @@ function showGalleryImage() {
     preview.removeAttribute("src");
     preview.style.display = "none";
     imageCounter.textContent = "0 / 0";
+    $("removePhotoBtn").style.display = "none";
     return;
   }
 
@@ -555,6 +561,15 @@ function showGalleryImage() {
 
   imageCounter.textContent =
     `${currentImageIndex + 1} / ${galleryImages.length}`;
+
+  // Existing extra photo matrame remove cheyadaniki
+  const isExistingExtra =
+    editingProductId &&
+    currentImageIndex > 0 &&
+    currentImageIndex <= existingExtraImages.length;
+
+  $("removePhotoBtn").style.display =
+    isExistingExtra ? "block" : "none";
 }
 
 imageInput.addEventListener("change", updateGallery);
@@ -582,6 +597,39 @@ $("nextBtn").onclick = () => {
 preview.onerror = () => {
   preview.style.display = "none";
   showMessage("Selected image preview could not be displayed.");
+};
+
+$("removePhotoBtn").onclick = () => {
+  if (!editingProductId) return;
+
+  const extraIndex = currentImageIndex - 1;
+
+  if (
+    extraIndex < 0 ||
+    extraIndex >= existingExtraImages.length
+  ) return;
+
+  if (!confirm("Are you sure you want to remove this photo?")) {
+    return;
+  }
+
+  existingExtraImages.splice(extraIndex, 1);
+
+  const nextIndex = Math.min(
+    currentImageIndex,
+    existingExtraImages.length
+  );
+
+  updateGallery();
+
+  currentImageIndex = Math.min(
+    nextIndex,
+    galleryImages.length - 1
+  );
+
+  showGalleryImage();
+
+  showMessage("Photo removed. Click Update Product to save.");
 };
 
 /* IMAGE GALLERY END */
