@@ -963,7 +963,10 @@ $("cancelEditBtn").onclick = () => {
 
 $("refreshBtn").onclick = loadProducts;
 
+
+
 /* WEBSITE ENQUIRIES START */
+
 async function loadEnquiries() {
   if (!isAdminUser()) {
     enquiriesContainer.textContent = "Please login as admin first.";
@@ -978,8 +981,7 @@ async function loadEnquiries() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    enquiriesContainer.textContent =
-      "Unable to load enquiries: " + error.message;
+    enquiriesContainer.textContent = "Unable to load enquiries: " + error.message;
     return;
   }
 
@@ -990,7 +992,14 @@ async function loadEnquiries() {
     return;
   }
 
-  data.forEach(enquiry => {
+  const members = [
+    "member1@shanthiengineering.com",
+    "member2@shanthiengineering.com",
+    "member3@shanthiengineering.com",
+    "renukavarala6@gmail.com"
+  ];
+
+  for (const enquiry of data) {
     const item = document.createElement("div");
     item.className = "enquiry-item";
 
@@ -999,51 +1008,164 @@ async function loadEnquiries() {
 
     const details = document.createElement("p");
     details.textContent =
+      `Company: ${enquiry.company || "-"}\n` +
       `Phone: ${enquiry.phone || "-"}\n` +
       `Email: ${enquiry.email || "-"}\n` +
       `Product: ${enquiry.product || "-"}\n` +
       `Quantity: ${enquiry.quantity || "-"}\n` +
       `City: ${enquiry.city || "-"}\n` +
-      `Date: ${enquiry.created_at
-        ? new Date(enquiry.created_at).toLocaleString() : "-"}\n` +
+      `Date: ${enquiry.created_at ? new Date(enquiry.created_at).toLocaleString() : "-"}\n` +
       `Message: ${enquiry.message || "-"}`;
 
-    const label = document.createElement("label");
-    label.textContent = "Enquiry Status";
+    const statusLabel = document.createElement("label");
+    statusLabel.textContent = "Enquiry Status";
 
-    const select = document.createElement("select");
+    const statusSelect = document.createElement("select");
 
     ["New", "Contacted", "In Progress", "Completed"].forEach(status => {
       const option = document.createElement("option");
       option.value = status;
       option.textContent = status;
-      select.appendChild(option);
+      statusSelect.appendChild(option);
     });
 
-    select.value = enquiry.status || "New";
+    statusSelect.value = enquiry.status || "New";
 
-    select.onchange = async () => {
-      const { error } = await supabase
-        .from("enquiries")
-        .update({ status: select.value })
-        .eq("id", enquiry.id);
+    const assignedLabel = document.createElement("label");
+    assignedLabel.textContent = "Assigned Member";
 
-      if (error) {
-        showMessage("Status update failed: " + error.message);
-        select.value = enquiry.status || "New";
-      } else {
-        enquiry.status = select.value;
-        showMessage("Enquiry status updated.");
+    const assignedSelect = document.createElement("select");
+
+    const unassigned = document.createElement("option");
+    unassigned.value = "";
+    unassigned.textContent = "Not Assigned";
+    assignedSelect.appendChild(unassigned);
+
+    members.forEach(email => {
+      const option = document.createElement("option");
+      option.value = email;
+      option.textContent = email;
+      assignedSelect.appendChild(option);
+    });
+
+    assignedSelect.value = enquiry.assigned_member || "";
+
+    const contactedBy = document.createElement("p");
+    contactedBy.textContent = "Contacted By: " + (enquiry.contacted_by || "Not contacted yet");
+
+    const followLabel = document.createElement("label");
+    followLabel.textContent = "Follow-up Date";
+
+    const followInput = document.createElement("input");
+    followInput.type = "date";
+    followInput.value = enquiry.follow_up_date || "";
+
+    const remarksLabel = document.createElement("label");
+    remarksLabel.textContent = "Remarks";
+
+    const remarksInput = document.createElement("textarea");
+    remarksInput.value = enquiry.remarks || "";
+    remarksInput.placeholder = "Enter customer discussion details";
+
+    const quotationLabel = document.createElement("label");
+    quotationLabel.textContent = "Quotation Status";
+
+    const quotationSelect = document.createElement("select");
+
+    ["Pending", "Sent", "Accepted", "Rejected"].forEach(status => {
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status;
+      quotationSelect.appendChild(option);
+    });
+
+    quotationSelect.value = enquiry.quotation_status || "Pending";
+
+    const amountLabel = document.createElement("label");
+    amountLabel.textContent = "Quotation Amount";
+
+    const amountInput = document.createElement("input");
+    amountInput.type = "number";
+    amountInput.min = "0";
+    amountInput.step = "0.01";
+    amountInput.placeholder = "Enter quotation amount";
+    amountInput.value = enquiry.quotation_amount ?? "";
+
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.textContent = "Save Tracking Updates";
+
+    saveButton.onclick = async () => {
+      saveButton.disabled = true;
+
+      try {
+        const newStatus = statusSelect.value;
+
+        const newValues = {
+          status: newStatus,
+          assigned_member: assignedSelect.value || null,
+          contacted_by:
+            newStatus === "Contacted" && !enquiry.contacted_by
+              ? currentUser.email
+              : enquiry.contacted_by,
+          follow_up_date: followInput.value || null,
+          remarks: remarksInput.value.trim() || null,
+          quotation_status: quotationSelect.value,
+          quotation_amount: amountInput.value === ""
+            ? null
+            : Number(amountInput.value),
+          updated_by: currentUser.email,
+          updated_at: new Date().toISOString()
+        };
+
+        const { error: updateError } = await supabase
+          .from("enquiries")
+          .update(newValues)
+          .eq("id", enquiry.id);
+
+        if (updateError) throw updateError;
+
+        showMessage("Enquiry tracking updated successfully!");
+        await loadEnquiries();
+
+      } catch (error) {
+        console.error(error);
+        showMessage("Update failed: " + error.message);
+      } finally {
+        saveButton.disabled = false;
       }
     };
 
-    item.append(heading, details, label, select);
+    item.append(
+      heading,
+      details,
+      statusLabel,
+      statusSelect,
+      assignedLabel,
+      assignedSelect,
+      contactedBy,
+      followLabel,
+      followInput,
+      remarksLabel,
+      remarksInput,
+      quotationLabel,
+      quotationSelect,
+      amountLabel,
+      amountInput,
+      saveButton
+    );
+
     enquiriesContainer.appendChild(item);
-  });
+  }
 }
 
 $("refreshEnquiriesBtn").onclick = loadEnquiries;
+
 /* WEBSITE ENQUIRIES END */
+
+
+
+
 </script>
   </body>
 </html>
