@@ -9,24 +9,10 @@ window.supabase = createClient(
 const productGrid = document.getElementById("productGrid");
 const productError = document.getElementById("productError");
 const enquiryProduct = document.getElementById("enquiryProduct");
-
-const productCategories = {
-  "100 kg Tonner Emergency Kit": "chlorine",
-  "900 kg Tonner Emergency Kit": "chlorine",
-  "Chlorine Leak Detector": "chlorine",
-  "100 kg Tonner Hood": "chlorine",
-  "900 kg Tonner Hood": "chlorine",
-  "Safety Breathing Apparatus (SCBA)": "personal",
-  "Canister Type Respiratory Mask": "personal",
-  "PVC Apron": "personal",
-  "PVC Full Suit": "personal",
-  "Safety Gloves": "personal",
-  "Safety Helmet": "personal",
-  "Safety Goggles": "personal",
-  "Safety Shoes": "personal",
-  "Safety Shower": "emergency",
-  "Glass Fronted FRP Cabinet for Breathing Apparatus": "emergency",
-  "Wind Sock": "emergency"
+const categorySlugs = {
+  "Chlorine Safety": "chlorine",
+  "Personal Safety": "personal",
+  "Emergency Equipment": "emergency"
 };
 
 function assetPath(path) {
@@ -60,7 +46,7 @@ function selectProductForEnquiry(productName) {
 function createProductCard(product) {
   const card = document.createElement("article");
   card.className = "product-card";
-  card.dataset.category = productCategories[product.name] || "other";
+  card.dataset.category = categorySlugs[product.category] || "other";
 
   const image = document.createElement("img");
   image.src = assetPath(product.main_image || "");
@@ -131,6 +117,7 @@ async function loadProducts() {
       extraImages: item.extra_images || [],
       extra_images: item.extra_images || [],
       model: item.model_number,
+      category: item.category,
       model_number: item.model_number,
       description: item.description,
       specifications: item.specifications

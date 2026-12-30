@@ -385,6 +385,38 @@ label {
 }
 
 
+.enquiry-summary {
+  grid-column: 1 / -1;
+  width: 100%;
+  text-align: left;
+  background: #f4f7fb;
+  color: #10233f;
+  border: 1px solid #d7e1ed;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.enquiry-summary:hover {
+  background: #eaf5ef;
+}
+
+.enquiry-details[hidden] {
+  display: none;
+}
+
+.enquiry-details {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 15px;
+}
+
+@media (max-width: 600px) {
+  .enquiry-details {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 </head>
 
@@ -417,9 +449,19 @@ label {
       
 <form id="productForm">
 
+
+
   <label>Product Name</label>
   <input id="name" type="text"
     placeholder="Enter Product Name" required>
+
+  <label>Product Category</label>
+  <select id="category" required>
+    <option value="">Select Category</option>
+    <option value="Chlorine Safety">Chlorine Safety</option>
+    <option value="Personal Safety">Personal Safety</option>
+    <option value="Emergency Equipment">Emergency Equipment</option>
+  </select>
 
   <label>Main Product Photo</label>
   <input id="image" type="file"
@@ -534,6 +576,7 @@ const productForm = $("productForm");
 const addBtn = $("addBtn");
 
 const imageInput = $("image");
+const categoryInput = $("category");
 const extraImagesInput = $("extraImages");
 const modelInput = $("model");
 const descriptionInput = $("description");
@@ -943,6 +986,7 @@ function editProduct(product) {
   editingProductId = product.id;
 
   $("name").value = product.name || "";
+  categoryInput.value = product.category || "";
 
   existingMainImage = product.main_image || "";
 
@@ -1015,16 +1059,16 @@ productForm.onsubmit = async event => {
     return;
   }
 
-  const name = $("name").value.trim();
-  const description = descriptionInput.value.trim();
+ const name = $("name").value.trim();
+const category = categoryInput.value;
+const description = descriptionInput.value.trim();
 
   const mainFile = imageInput.files[0];
   const extraFiles = Array.from(extraImagesInput.files || []);
-
-  if (!name || !description) {
-    showMessage("Enter product name and description.");
-    return;
-  }
+if (!name || !category || !description) {
+  showMessage("Enter product name, category and description.");
+  return;
+}
 
   if (!editingProductId && !mainFile) {
     showMessage("Please select a main product photo.");
@@ -1054,8 +1098,9 @@ productForm.onsubmit = async event => {
     }
 
     const productData = {
-      name,
-      main_image: mainImageURL,
+  name,
+  category,
+  main_image: mainImageURL,
       extra_images: [
         ...existingExtraImages,
         ...uploadedExtraImages
@@ -1144,6 +1189,7 @@ $("refreshBtn").onclick = loadProducts;
 
 /* WEBSITE ENQUIRIES START */
 
+
 async function loadEnquiries() {
   if (!isAdminUser()) {
     enquiriesContainer.textContent = "Please login as admin first.";
@@ -1158,7 +1204,8 @@ async function loadEnquiries() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    enquiriesContainer.textContent = "Unable to load enquiries: " + error.message;
+    enquiriesContainer.textContent =
+      "Unable to load enquiries: " + error.message;
     return;
   }
 
@@ -1180,17 +1227,40 @@ async function loadEnquiries() {
     const item = document.createElement("div");
     item.className = "enquiry-item";
 
+    const enquiryId =
+      "ENQ-" + String(enquiry.id).padStart(6, "0");
+
+    const enquiryDate = enquiry.created_at
+      ? new Date(enquiry.created_at).toLocaleString()
+      : "-";
+
+    // Initially visible: Enquiry ID and Date only
+    const summaryButton = document.createElement("button");
+    summaryButton.type = "button";
+    summaryButton.className = "enquiry-summary";
+    summaryButton.textContent =
+      `${enquiryId} | ${enquiryDate}`;
+
+    summaryButton.setAttribute("aria-expanded", "false");
+
+    // Full details remain hidden until clicked
+    const detailsWrapper = document.createElement("div");
+    detailsWrapper.className = "enquiry-details";
+    detailsWrapper.hidden = true;
+
+    summaryButton.onclick = () => {
+      detailsWrapper.hidden = !detailsWrapper.hidden;
+      summaryButton.setAttribute(
+        "aria-expanded",
+        String(!detailsWrapper.hidden)
+      );
+    };
+
     const heading = document.createElement("h3");
     heading.textContent = enquiry.name || "Unnamed customer";
 
     const enquiryIdLabel = document.createElement("p");
-
-enquiryIdLabel.textContent =
-  "Enquiry ID: ENQ-" +
-  String(enquiry.id).padStart(6, "0");
-
-enquiryIdLabel.style.fontWeight = "bold";
-enquiryIdLabel.style.color = "#176b45";
+    enquiryIdLabel.textContent = "Enquiry ID: " + enquiryId;
 
     const details = document.createElement("p");
     details.textContent =
@@ -1200,7 +1270,7 @@ enquiryIdLabel.style.color = "#176b45";
       `Product: ${enquiry.product || "-"}\n` +
       `Quantity: ${enquiry.quantity || "-"}\n` +
       `City: ${enquiry.city || "-"}\n` +
-      `Date: ${enquiry.created_at ? new Date(enquiry.created_at).toLocaleString() : "-"}\n` +
+      `Date: ${enquiryDate}\n` +
       `Message: ${enquiry.message || "-"}`;
 
     const statusLabel = document.createElement("label");
@@ -1237,7 +1307,9 @@ enquiryIdLabel.style.color = "#176b45";
     assignedSelect.value = enquiry.assigned_member || "";
 
     const contactedBy = document.createElement("p");
-    contactedBy.textContent = "Contacted By: " + (enquiry.contacted_by || "Not contacted yet");
+    contactedBy.textContent =
+      "Contacted By: " +
+      (enquiry.contacted_by || "Not contacted yet");
 
     const followLabel = document.createElement("label");
     followLabel.textContent = "Follow-up Date";
@@ -1322,10 +1394,10 @@ enquiryIdLabel.style.color = "#176b45";
       }
     };
 
-    item.append(
-  heading,
-  enquiryIdLabel,
-  details,
+    detailsWrapper.append(
+      heading,
+      enquiryIdLabel,
+      details,
       statusLabel,
       statusSelect,
       assignedLabel,
@@ -1342,11 +1414,13 @@ enquiryIdLabel.style.color = "#176b45";
       saveButton
     );
 
+    item.append(summaryButton, detailsWrapper);
     enquiriesContainer.appendChild(item);
   }
 }
 
 $("refreshEnquiriesBtn").onclick = loadEnquiries;
+
 
 /* WEBSITE ENQUIRIES END */
 
