@@ -37,28 +37,7 @@ nextImageButton.disabled = true;
 
 imageNavigation.append(previousImageButton, nextImageButton);
 
-const imageZoomControls = document.createElement("div");
-imageZoomControls.className = "product-image-zoom-controls";
-imageZoomControls.setAttribute("role", "group");
-imageZoomControls.setAttribute("aria-label", "Product image zoom controls");
-
-const zoomInButton = document.createElement("button");
-zoomInButton.type = "button";
-zoomInButton.textContent = "+";
-zoomInButton.setAttribute("aria-label", "Zoom in");
-
-const zoomOutButton = document.createElement("button");
-zoomOutButton.type = "button";
-zoomOutButton.textContent = "−";
-zoomOutButton.setAttribute("aria-label", "Zoom out");
-
-const resetZoomButton = document.createElement("button");
-resetZoomButton.type = "button";
-resetZoomButton.textContent = "Reset";
-resetZoomButton.setAttribute("aria-label", "Reset image zoom");
-
-imageZoomControls.append(zoomInButton, zoomOutButton, resetZoomButton);
-imageViewport.append(imageNavigation, imageZoomControls);
+imageViewport.append(imageNavigation);
 // PRODUCT IMAGE ARROW NAVIGATION END
 
 let productImages = [];
@@ -151,9 +130,7 @@ function applyImageTransform() {
     "translate3d(calc(-50% + " + panX + "px), calc(-50% + " +
     panY + "px), 0) scale(" + zoom + ")";
   imageViewport.classList.toggle("is-zoomed", zoom > 1);
-  zoomInButton.disabled = zoom >= MAX_ZOOM;
-  zoomOutButton.disabled = zoom <= 1;
-  resetZoomButton.disabled = zoom <= 1;
+ 
 }
 
 function setZoom(nextZoom, focusX, focusY) {
@@ -269,16 +246,7 @@ function setupImageViewer() {
     );
   }, { passive: false });
 
-  zoomInButton.addEventListener("click", function () {
-    setZoom(zoom * 1.25);
-  });
-
-  zoomOutButton.addEventListener("click", function () {
-    setZoom(zoom / 1.25);
-  });
-
-  resetZoomButton.addEventListener("click", resetImageView);
-
+ 
   imageViewport.addEventListener("pointerdown", function (event) {
     if (zoom <= 1 || (event.pointerType === "mouse" && event.button !== 0)) {
       return;
@@ -318,9 +286,7 @@ function setupImageViewer() {
   imageNavigation.addEventListener("pointerdown", function (event) {
     event.stopPropagation();
   });
-  imageZoomControls.addEventListener("pointerdown", function (event) {
-    event.stopPropagation();
-  });
+  
   previousImageButton.addEventListener("click", function () {
     showProductImage(currentImageIndex - 1);
   });
