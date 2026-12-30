@@ -1006,6 +1006,15 @@ async function loadEnquiries() {
     const heading = document.createElement("h3");
     heading.textContent = enquiry.name || "Unnamed customer";
 
+    const enquiryIdLabel = document.createElement("p");
+
+enquiryIdLabel.textContent =
+  "Enquiry ID: ENQ-" +
+  String(enquiry.id).padStart(6, "0");
+
+enquiryIdLabel.style.fontWeight = "bold";
+enquiryIdLabel.style.color = "#176b45";
+
     const details = document.createElement("p");
     details.textContent =
       `Company: ${enquiry.company || "-"}\n` +
@@ -1137,8 +1146,9 @@ async function loadEnquiries() {
     };
 
     item.append(
-      heading,
-      details,
+  heading,
+  enquiryIdLabel,
+  details,
       statusLabel,
       statusSelect,
       assignedLabel,

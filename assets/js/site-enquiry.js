@@ -112,26 +112,34 @@ if (selectedProducts.length === 0) {
 
     try {
       // STEP 1: SAVE ENQUIRY IN SUPABASE
-      const { error } = await supabase
-        .from("enquiries")
-        .insert({
-          ...enquiry,
-          status: "New"
-        });
+     const { data: savedId, error } = await supabase.rpc(
+  "submit_enquiry",
+  { enquiry_data: enquiry }
+);
 
-      if (error) throw error;
+if (error) throw error;
+
+const enquiryId =
+  "ENQ-" + String(savedId).padStart(6, "0");
 
       /// STEP 2: SEND EMAIL USING RESEND
 try {
   const { data, error: emailError } =
     await supabase.functions.invoke("bright-responder", {
-      body: enquiry
+      body: {
+  ...enquiry,
+  enquiry_id: enquiryId
+}
     });
 
   if (emailError) throw emailError;
 
   if (data?.success) {
-    alert("Enquiry submitted successfully! Email notification sent.");
+alert(
+  "Enquiry submitted successfully!\nYour Enquiry ID: " +
+  enquiryId +
+  "\nEmail notification sent."
+);
   } else {
     throw new Error(data?.error || "Email sending failed.");
   }
@@ -139,7 +147,11 @@ try {
 } catch (emailError) {
   console.error("Resend email notification error:", emailError);
 
-  alert("Enquiry saved successfully, but email notification failed.");
+  alert(
+  "Enquiry saved successfully!\nYour Enquiry ID: " +
+  enquiryId +
+  "\nEmail notification failed."
+);
 }
 
       enquiryForm.reset();
@@ -246,20 +258,25 @@ if (brochureLink && brochureModal && brochureForm) {
     };
 
     try {
-      const { error } = await supabase
-        .from("enquiries")
-        .insert({
-          ...enquiry,
-          status: "New"
-        });
+     const { data: savedId, error } = await supabase.rpc(
+  "submit_enquiry",
+  { enquiry_data: enquiry }
+);
 
-      if (error) throw error;
+if (error) throw error;
+
+const enquiryId =
+  "ENQ-" + String(savedId).padStart(6, "0");
 
       if (brochureTab) {
         brochureTab.location.href = brochureUrl;
       } else {
         window.open(brochureUrl, "_blank", "noopener,noreferrer");
       }
+
+      alert(
+  "Enquiry submitted successfully!\nYour Enquiry ID: " + enquiryId
+);
 
       brochureForm.reset();
       closeBrochureModal();
