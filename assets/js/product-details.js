@@ -333,11 +333,28 @@ function renderProduct(product) {
 
   const images = getProductImages(product);
   renderImageGallery(images);
-  // PRODUCT DETAILS ENQUIRY URL START
-  document.getElementById("productEnquiryButton").href =
-    "contact.html?product=" + encodeURIComponent(product.name) + "#enquiry";
-  // PRODUCT DETAILS ENQUIRY URL END
+ // PRODUCT DETAILS ENQUIRY URL START
+document.getElementById("productEnquiryButton").href =
+  "contact.html?product=" + encodeURIComponent(product.name) + "#enquiry";
+// PRODUCT DETAILS ENQUIRY URL END
 
+// PRODUCT DETAILS WHATSAPP MESSAGE START
+const whatsappLink = document.querySelector(".floating-whatsapp");
+
+if (whatsappLink) {
+  const whatsappMessage =
+    "Hello Shanthi Engineering Works,\n\n" +
+    "I am interested in the following product.\n\n" +
+    "Product Name: " + (product.name || "-") + "\n" +
+    "Model Number: " + (product.model_number || "-") + "\n\n" +
+    "Please share more details and quotation.\n\n" +
+    "Thank you.";
+
+  whatsappLink.href =
+    "https://wa.me/919063133521?text=" +
+    encodeURIComponent(whatsappMessage);
+}
+// PRODUCT DETAILS WHATSAPP MESSAGE END
   detailsView.hidden = false;
 }
 

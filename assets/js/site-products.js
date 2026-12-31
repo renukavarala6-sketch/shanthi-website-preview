@@ -9,11 +9,19 @@ window.supabase = createClient(
 const productGrid = document.getElementById("productGrid");
 const productError = document.getElementById("productError");
 const enquiryProduct = document.getElementById("enquiryProduct");
-const categorySlugs = {
-  "Chlorine Safety": "chlorine",
-  "Personal Safety": "personal",
-  "Emergency Equipment": "emergency"
-};
+function categorySlug(category) {
+  const legacy = {
+    "Chlorine Safety": "chlorine",
+    "Personal Safety": "personal",
+    "Emergency Equipment": "emergency"
+  };
+
+  const normalized = String(category || "").trim();
+
+  return legacy[normalized] || normalized.toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
 
 function assetPath(path) {
   try {
@@ -43,10 +51,40 @@ function selectProductForEnquiry(productName) {
   document.getElementById("enquiry").scrollIntoView({ behavior: "smooth" });
 }
 
+
+function renderCategoryDropdown(products) {
+  const dropdown = document.querySelector(".products-dropdown");
+  if (!dropdown) return;
+
+  dropdown.replaceChildren();
+
+  const allButton = document.createElement("button");
+  allButton.type = "button";
+  allButton.dataset.category = "all";
+  allButton.textContent = "All Products";
+  dropdown.appendChild(allButton);
+
+  const categories = [
+    ...new Set(
+      products
+        .map(product => (product.category || "").trim())
+        .filter(Boolean)
+    )
+  ].sort((a, b) => a.localeCompare(b));
+
+  categories.forEach(category => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.category = categorySlug(category);
+    button.textContent = category;
+    dropdown.appendChild(button);
+  });
+}
+
 function createProductCard(product) {
   const card = document.createElement("article");
   card.className = "product-card";
-  card.dataset.category = categorySlugs[product.category] || "other";
+  card.dataset.category = categorySlug(product.category);
 
   const image = document.createElement("img");
   image.src = assetPath(product.main_image || "");
@@ -123,7 +161,8 @@ async function loadProducts() {
       specifications: item.specifications
     };
   });
-  productGrid.replaceChildren();
+    productGrid.replaceChildren();
+  renderCategoryDropdown(window.products);
 
   window.products.forEach(function (product) {
     productGrid.appendChild(createProductCard(product));

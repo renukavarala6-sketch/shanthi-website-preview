@@ -84,6 +84,59 @@ addProductButton.addEventListener("click", () => {
 
 
 
+// WHATSAPP AUTOMATIC MESSAGE START
+const whatsappLinks = document.querySelectorAll(
+  ".whatsapp-prefill-link"
+);
+
+whatsappLinks.forEach(function(link) {
+  link.addEventListener("click", function() {
+
+    const name =
+      document.getElementById("enquiryName")?.value.trim() || "";
+
+    const company =
+      document.getElementById("enquiryCompany")?.value.trim() || "";
+
+    const phone =
+      document.getElementById("enquiryPhone")?.value.trim() || "";
+
+    const email =
+      document.getElementById("enquiryEmail")?.value.trim() || "";
+
+    const message =
+      document.getElementById("enquiryMessage")?.value.trim() || "";
+
+    const products = [...selectedProductNames];
+
+    const currentProduct = productSelect?.value.trim();
+
+    if (currentProduct && !products.includes(currentProduct)) {
+      products.push(currentProduct);
+    }
+
+    const whatsappMessage =
+      "Hello Shanthi Engineering Works,\n\n" +
+      "I am interested in your products. Please share more details.\n\n" +
+      "Name: " + (name || "-") + "\n" +
+      "Company: " + (company || "-") + "\n" +
+      "Phone: " + (phone ? "+91 " + phone : "-") + "\n" +
+      "Email: " + (email || "-") + "\n" +
+      "Products: " + (products.length ? products.join(", ") : "General Enquiry") + "\n" +
+      "Additional Requirements: " + (message || "-") + "\n\n" +
+      "Thank you.";
+
+    link.href =
+      "https://wa.me/919063133521?text=" +
+      encodeURIComponent(whatsappMessage);
+
+  });
+});
+// WHATSAPP AUTOMATIC MESSAGE END
+
+
+
+
 
   enquiryForm.addEventListener("submit", async function(event) {
     event.preventDefault();

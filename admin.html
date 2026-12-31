@@ -400,6 +400,7 @@ label {
   background: #eaf5ef;
 }
 
+
 .enquiry-details[hidden] {
   display: none;
 }
@@ -407,8 +408,35 @@ label {
 .enquiry-details {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 15px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin-top: 12px;
+}
+
+.enquiry-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.enquiry-field label {
+  font-weight: 600;
+}
+
+.enquiry-field input,
+.enquiry-field select,
+.enquiry-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.enquiry-field textarea {
+  min-height: 80px;
+}
+
+.enquiry-save-button {
+  grid-column: 1 / -1;
 }
 
 @media (max-width: 600px) {
@@ -416,6 +444,7 @@ label {
     grid-template-columns: 1fr;
   }
 }
+
 
 </style>
 </head>
@@ -454,14 +483,13 @@ label {
   <label>Product Name</label>
   <input id="name" type="text"
     placeholder="Enter Product Name" required>
-
-  <label>Product Category</label>
-  <select id="category" required>
-    <option value="">Select Category</option>
-    <option value="Chlorine Safety">Chlorine Safety</option>
-    <option value="Personal Safety">Personal Safety</option>
-    <option value="Emergency Equipment">Emergency Equipment</option>
-  </select>
+<label>Category Name</label>
+<input
+  id="category"
+  type="text"
+  placeholder="Enter Product Category"
+  required
+>
 
   <label>Main Product Photo</label>
   <input id="image" type="file"
@@ -1190,6 +1218,8 @@ $("refreshBtn").onclick = loadProducts;
 /* WEBSITE ENQUIRIES START */
 
 
+/* WEBSITE ENQUIRIES START */
+
 async function loadEnquiries() {
   if (!isAdminUser()) {
     enquiriesContainer.textContent = "Please login as admin first.";
@@ -1204,8 +1234,7 @@ async function loadEnquiries() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    enquiriesContainer.textContent =
-      "Unable to load enquiries: " + error.message;
+    enquiriesContainer.textContent = "Unable to load enquiries: " + error.message;
     return;
   }
 
@@ -1217,52 +1246,37 @@ async function loadEnquiries() {
   }
 
   const members = [
-    "member1@shanthiengineering.com",
-    "member2@shanthiengineering.com",
-    "member3@shanthiengineering.com",
-    "renukavarala6@gmail.com"
+    { email: "member1@shanthiengineering.com", name: "Member 1" },
+    { email: "member2@shanthiengineering.com", name: "Member 2" },
+    { email: "member3@shanthiengineering.com", name: "Member 3" },
+    { email: "renukavarala6@gmail.com", name: "Owner" }
   ];
+
+  function memberName(email) {
+    const member = members.find(m => m.email === email);
+    return member ? member.name : (email || "Not contacted yet");
+  }
 
   for (const enquiry of data) {
     const item = document.createElement("div");
     item.className = "enquiry-item";
 
-    const enquiryId =
-      "ENQ-" + String(enquiry.id).padStart(6, "0");
-
+    const enquiryId = "ENQ-" + String(enquiry.id).padStart(6, "0");
     const enquiryDate = enquiry.created_at
       ? new Date(enquiry.created_at).toLocaleString()
       : "-";
 
-    // Initially visible: Enquiry ID and Date only
     const summaryButton = document.createElement("button");
     summaryButton.type = "button";
     summaryButton.className = "enquiry-summary";
-    summaryButton.textContent =
-      `${enquiryId} | ${enquiryDate}`;
-
+    summaryButton.textContent = enquiryId;
     summaryButton.setAttribute("aria-expanded", "false");
-
-    // Full details remain hidden until clicked
-    const detailsWrapper = document.createElement("div");
-    detailsWrapper.className = "enquiry-details";
-    detailsWrapper.hidden = true;
-
-    summaryButton.onclick = () => {
-      detailsWrapper.hidden = !detailsWrapper.hidden;
-      summaryButton.setAttribute(
-        "aria-expanded",
-        String(!detailsWrapper.hidden)
-      );
-    };
 
     const heading = document.createElement("h3");
     heading.textContent = enquiry.name || "Unnamed customer";
 
-    const enquiryIdLabel = document.createElement("p");
-    enquiryIdLabel.textContent = "Enquiry ID: " + enquiryId;
-
     const details = document.createElement("p");
+    details.style.whiteSpace = "pre-line";
     details.textContent =
       `Company: ${enquiry.company || "-"}\n` +
       `Phone: ${enquiry.phone || "-"}\n` +
@@ -1273,74 +1287,76 @@ async function loadEnquiries() {
       `Date: ${enquiryDate}\n` +
       `Message: ${enquiry.message || "-"}`;
 
-    const statusLabel = document.createElement("label");
-    statusLabel.textContent = "Enquiry Status";
+    const detailsWrapper = document.createElement("div");
+    detailsWrapper.className = "enquiry-details";
+    detailsWrapper.hidden = true;
+
+    summaryButton.onclick = () => {
+      detailsWrapper.hidden = !detailsWrapper.hidden;
+      summaryButton.setAttribute("aria-expanded", String(!detailsWrapper.hidden));
+    };
+
+    function addField(labelText, control) {
+      const field = document.createElement("div");
+      field.className = "enquiry-field";
+
+      const label = document.createElement("label");
+      label.textContent = labelText;
+
+      field.append(label, control);
+      detailsWrapper.appendChild(field);
+    }
 
     const statusSelect = document.createElement("select");
-
     ["New", "Contacted", "In Progress", "Completed"].forEach(status => {
       const option = document.createElement("option");
       option.value = status;
       option.textContent = status;
       statusSelect.appendChild(option);
     });
-
     statusSelect.value = enquiry.status || "New";
-
-    const assignedLabel = document.createElement("label");
-    assignedLabel.textContent = "Assigned Member";
+    addField("Enquiry Status", statusSelect);
 
     const assignedSelect = document.createElement("select");
-
     const unassigned = document.createElement("option");
     unassigned.value = "";
     unassigned.textContent = "Not Assigned";
     assignedSelect.appendChild(unassigned);
 
-    members.forEach(email => {
+    members.forEach(member => {
       const option = document.createElement("option");
-      option.value = email;
-      option.textContent = email;
+      option.value = member.email;
+      option.textContent = member.name;
       assignedSelect.appendChild(option);
     });
-
     assignedSelect.value = enquiry.assigned_member || "";
+    addField("Assigned Member", assignedSelect);
 
-    const contactedBy = document.createElement("p");
-    contactedBy.textContent =
-      "Contacted By: " +
-      (enquiry.contacted_by || "Not contacted yet");
-
-    const followLabel = document.createElement("label");
-    followLabel.textContent = "Follow-up Date";
+    const contactedInput = document.createElement("input");
+    contactedInput.type = "text";
+    contactedInput.readOnly = true;
+    contactedInput.value = memberName(enquiry.contacted_by);
+    addField("Contacted By", contactedInput);
 
     const followInput = document.createElement("input");
     followInput.type = "date";
     followInput.value = enquiry.follow_up_date || "";
-
-    const remarksLabel = document.createElement("label");
-    remarksLabel.textContent = "Remarks";
+    addField("Follow-up Date", followInput);
 
     const remarksInput = document.createElement("textarea");
     remarksInput.value = enquiry.remarks || "";
     remarksInput.placeholder = "Enter customer discussion details";
-
-    const quotationLabel = document.createElement("label");
-    quotationLabel.textContent = "Quotation Status";
+    addField("Remarks", remarksInput);
 
     const quotationSelect = document.createElement("select");
-
     ["Pending", "Sent", "Accepted", "Rejected"].forEach(status => {
       const option = document.createElement("option");
       option.value = status;
       option.textContent = status;
       quotationSelect.appendChild(option);
     });
-
     quotationSelect.value = enquiry.quotation_status || "Pending";
-
-    const amountLabel = document.createElement("label");
-    amountLabel.textContent = "Quotation Amount";
+    addField("Quotation Status", quotationSelect);
 
     const amountInput = document.createElement("input");
     amountInput.type = "number";
@@ -1348,24 +1364,28 @@ async function loadEnquiries() {
     amountInput.step = "0.01";
     amountInput.placeholder = "Enter quotation amount";
     amountInput.value = enquiry.quotation_amount ?? "";
+    addField("Quotation Amount", amountInput);
 
     const saveButton = document.createElement("button");
     saveButton.type = "button";
     saveButton.textContent = "Save Tracking Updates";
+    saveButton.className = "enquiry-save-button";
+    saveButton.style.gridColumn = "1 / -1";
 
     saveButton.onclick = async () => {
       saveButton.disabled = true;
 
       try {
         const newStatus = statusSelect.value;
+        const contactedEmail =
+          newStatus === "Contacted"
+            ? currentUser.email
+            : enquiry.contacted_by;
 
         const newValues = {
           status: newStatus,
           assigned_member: assignedSelect.value || null,
-          contacted_by:
-            newStatus === "Contacted" && !enquiry.contacted_by
-              ? currentUser.email
-              : enquiry.contacted_by,
+          contacted_by: contactedEmail || null,
           follow_up_date: followInput.value || null,
           remarks: remarksInput.value.trim() || null,
           quotation_status: quotationSelect.value,
@@ -1394,32 +1414,15 @@ async function loadEnquiries() {
       }
     };
 
-    detailsWrapper.append(
-      heading,
-      enquiryIdLabel,
-      details,
-      statusLabel,
-      statusSelect,
-      assignedLabel,
-      assignedSelect,
-      contactedBy,
-      followLabel,
-      followInput,
-      remarksLabel,
-      remarksInput,
-      quotationLabel,
-      quotationSelect,
-      amountLabel,
-      amountInput,
-      saveButton
-    );
-
-    item.append(summaryButton, detailsWrapper);
+    detailsWrapper.appendChild(saveButton);
+    item.append(summaryButton, heading, details, detailsWrapper);
     enquiriesContainer.appendChild(item);
   }
 }
 
 $("refreshEnquiriesBtn").onclick = loadEnquiries;
+
+/* WEBSITE ENQUIRIES END */
 
 
 /* WEBSITE ENQUIRIES END */
