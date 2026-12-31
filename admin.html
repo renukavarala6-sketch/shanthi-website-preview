@@ -446,6 +446,53 @@ label {
 }
 
 
+/* ADMIN PRODUCTS GRID START */
+#productsContainer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.product-item {
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+  #productsContainer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  #productsContainer {
+    grid-template-columns: 1fr;
+  }
+}
+/* ADMIN PRODUCTS GRID END */
+
+/* PRODUCTS PAGE FULL WIDTH */
+.box:has(#productsContainer) {
+  width: 95%;
+  max-width: 1800px;
+  margin: 30px auto;
+  box-sizing: border-box;
+}
+
+#productsContainer {
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.product-item {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
 </style>
 </head>
 
@@ -537,6 +584,7 @@ label {
   <button id="cancelEditBtn" class="cancel-btn" type="button">
     Cancel Edit
   </button>
+  <button id="logoutBtn" type="button">Logout</button>
 
 </form>
 
@@ -574,7 +622,7 @@ label {
     </div>
     <!-- WEBSITE ENQUIRIES PAGE END -->
 
-    <button id="logoutBtn" type="button">Logout</button>
+    
 
   </div>
 
@@ -705,9 +753,11 @@ loginBtn.onclick = async () => {
 
     if (error) throw error;
 
-    await handleSession(data.session);
+    sessionStorage.setItem('adminLoginAllowed', 'true');
 
-    if (currentUser) {
+await handleSession(data.session);
+
+if (currentUser) {
       showMessage(
         currentRole === 'owner'
           ? 'Welcome Owner!'
@@ -731,13 +781,22 @@ supabase.auth.onAuthStateChange((event, session) => {
   }
 });
 
-// Restore existing login session
-const { data: sessionData } =
-  await supabase.auth.getSession();
+// Check whether login was completed from login.html
+const loginAllowed =
+  sessionStorage.getItem('adminLoginAllowed') === 'true';
 
-await handleSession(sessionData.session);
+if (loginAllowed) {
+  const { data: sessionData } =
+    await supabase.auth.getSession();
 
+  await handleSession(sessionData.session);
+} else {
+  await supabase.auth.signOut();
+  await handleSession(null);
+}
 $('logoutBtn').onclick = async () => {
+  sessionStorage.removeItem('adminLoginAllowed');
+
   const { error } = await supabase.auth.signOut();
 
   if (error) {
@@ -1217,9 +1276,6 @@ $("refreshBtn").onclick = loadProducts;
 
 /* WEBSITE ENQUIRIES START */
 
-
-/* WEBSITE ENQUIRIES START */
-
 async function loadEnquiries() {
   if (!isAdminUser()) {
     enquiriesContainer.textContent = "Please login as admin first.";
@@ -1275,17 +1331,17 @@ async function loadEnquiries() {
     const heading = document.createElement("h3");
     heading.textContent = enquiry.name || "Unnamed customer";
 
-    const details = document.createElement("p");
-    details.style.whiteSpace = "pre-line";
-    details.textContent =
-      `Company: ${enquiry.company || "-"}\n` +
-      `Phone: ${enquiry.phone || "-"}\n` +
-      `Email: ${enquiry.email || "-"}\n` +
-      `Product: ${enquiry.product || "-"}\n` +
-      `Quantity: ${enquiry.quantity || "-"}\n` +
-      `City: ${enquiry.city || "-"}\n` +
-      `Date: ${enquiryDate}\n` +
-      `Message: ${enquiry.message || "-"}`;
+   const details = document.createElement("p");
+details.style.whiteSpace = "pre-line";
+
+details.textContent =
+  `Company: ${enquiry.company || "-"}\n` +
+  `Phone: ${enquiry.phone || "-"}\n` +
+  `Email: ${enquiry.email || "-"}\n` +
+  `Product: ${enquiry.product || "-"}\n` +
+  `Location: ${enquiry.location || "-"}\n` +
+  `Date: ${enquiryDate}\n` +
+  `Message: ${enquiry.message || "-"}`;
 
     const detailsWrapper = document.createElement("div");
     detailsWrapper.className = "enquiry-details";
@@ -1378,9 +1434,9 @@ async function loadEnquiries() {
       try {
         const newStatus = statusSelect.value;
         const contactedEmail =
-          newStatus === "Contacted"
-            ? currentUser.email
-            : enquiry.contacted_by;
+  newStatus === "Contacted" && enquiry.status !== "Contacted"
+    ? currentUser.email
+    : enquiry.contacted_by;
 
         const newValues = {
           status: newStatus,
@@ -1424,8 +1480,6 @@ $("refreshEnquiriesBtn").onclick = loadEnquiries;
 
 /* WEBSITE ENQUIRIES END */
 
-
-/* WEBSITE ENQUIRIES END */
 
 
 

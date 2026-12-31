@@ -1,3 +1,4 @@
+
 import { createClient } from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -5,6 +6,10 @@ const supabase = createClient(
   'https://rmcmyrxeeqmifuqilyli.supabase.co',
   'sb_publishable_dpWNw7vljcsLJLVFTlOdcg_PgfP4_uw'
 );
+
+// Clear previous login whenever Admin Login page opens
+sessionStorage.removeItem('adminLoginAllowed');
+await supabase.auth.signOut();
 
 document.getElementById('loginForm').addEventListener(
   'submit', async function(event) {
@@ -42,6 +47,8 @@ document.getElementById('loginForm').addEventListener(
       }
 
       message.textContent = 'Login successful...';
+
+      sessionStorage.setItem('adminLoginAllowed', 'true');
       window.location.href = 'admin.html';
 
     } catch (error) {

@@ -104,6 +104,8 @@ whatsappLinks.forEach(function(link) {
     const email =
       document.getElementById("enquiryEmail")?.value.trim() || "";
 
+      const location =
+  document.getElementById("enquiryLocation")?.value.trim() || "";
     const message =
       document.getElementById("enquiryMessage")?.value.trim() || "";
 
@@ -122,6 +124,7 @@ whatsappLinks.forEach(function(link) {
       "Company: " + (company || "-") + "\n" +
       "Phone: " + (phone ? "+91 " + phone : "-") + "\n" +
       "Email: " + (email || "-") + "\n" +
+      "Location: " + (location || "-") + "\n" +
       "Products: " + (products.length ? products.join(", ") : "General Enquiry") + "\n" +
       "Additional Requirements: " + (message || "-") + "\n\n" +
       "Thank you.";
@@ -158,8 +161,8 @@ if (selectedProducts.length === 0) {
       company: document.getElementById("enquiryCompany").value.trim(),
       phone: "+91" + document.getElementById("enquiryPhone").value.trim(),
       email: document.getElementById("enquiryEmail").value.trim(),
-      
-  product: selectedProducts.join(", "),
+      location: document.getElementById("enquiryLocation").value.trim(),
+        product: selectedProducts.join(", "),
       message: document.getElementById("enquiryMessage").value.trim()
     };
 
