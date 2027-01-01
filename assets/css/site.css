@@ -6743,7 +6743,7 @@ header nav {
   text-decoration: none;
 }
 
-.product-details-brand img {
+.product-details-header .brand img {
   width: 75px !important;
   height: 75px !important;
   flex-shrink: 0;
@@ -6753,7 +6753,7 @@ header nav {
   object-fit: contain;
 }
 
-.product-details-brand span {
+.product-details-header .brand h2 {
   color: #ffffff;
   font-size: 30px;
   font-weight: 700;
@@ -7119,7 +7119,7 @@ header nav {
     gap: 10px 14px;
   }
 
-  .product-details-brand span {
+  .product-details-header .brand span {
     font-size: 17px;
   }
 }
@@ -7154,7 +7154,12 @@ header nav {
     padding: 12px 5%;
   }
 
-  .product-details-brand {
+  .product-details-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
     gap: 12px;
   }
 
